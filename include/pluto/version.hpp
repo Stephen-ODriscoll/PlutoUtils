@@ -97,6 +97,14 @@
 #endif
 #endif
 
+#ifndef PLUTO_UTILS_IF_CONSTEXPR
+#if PLUTO_UTILS_HAS_CXX_17
+#define PLUTO_UTILS_IF_CONSTEXPR if constexpr
+#else
+#define PLUTO_UTILS_IF_CONSTEXPR if
+#endif
+#endif
+
 #ifndef PLUTO_UTILS_CONSTEXPR
 #if PLUTO_UTILS_HAS_CXX_20
 #define PLUTO_UTILS_CONSTEXPR constexpr

@@ -51,6 +51,10 @@ This macro will always be 1. This can be manually set to 0 if **std::thread::nat
 This macro will be **[[nodiscard]]** for C++ 17 and above. Otherwise, it will be empty.
 - This macro will be used in function declarations where the function has no effect without the return value.
 
+### PLUTO_UTILS_IF_CONSTEXPR
+This macro will be **if constexpr** for C++ 17 and above. Otherwise, it will be **if**.
+- This macro will be used in **if** and **else if** statements that can be evaluated at compile time.
+
 ### PLUTO_UTILS_CONSTEXPR
 This macro will be **constexpr** for C++ 20 and above. Otherwise, it will be **inline**.
 - This does not guarantee that a function declared **constexpr** will be evaluated as such.

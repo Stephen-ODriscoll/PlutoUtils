@@ -74,19 +74,20 @@ namespace pluto
                 // While cache is above capacity, evict the least recently used item
                 while (m_capacity < size())
                 {
-                    evict_lru();
+                    m_map.erase(m_list.back());
+                    m_list.pop_back();
                 }
             }
         }
 
         inline bool insert(const key_type& key, const value_type& value)
         {
-            return insert(key, value, false);
+            return insert<false>(key, value);
         }
 
         inline bool insert_or_assign(const key_type& key, const value_type& value)
         {
-            return insert(key, value, true);
+            return insert<true>(key, value);
         }
 
         bool get(const key_type& key, value_type& value)
@@ -116,27 +117,43 @@ namespace pluto
         }
 
     private:
-        bool insert(const key_type& key, const value_type& value, const bool orAssign)
+        template<bool OrAssign>
+        bool insert(const key_type& key, const value_type& value)
         {
             bool result{ false };
-            auto itMap{ m_map.find(key) };
-            if (itMap == m_map.end())
+            auto itMap{ m_map.lower_bound(key) };
+            if (itMap == m_map.end() || m_map.key_comp()(key, itMap->first))
             {
                 if (m_capacity != 0)
                 {
                     // If cache is full, evict the least recently used item
                     if (m_capacity <= size())
                     {
-                        evict_lru();
+                        auto itMapLRU{ m_map.find(m_list.back()) };
+                        if (itMap == itMapLRU)
+                        {
+                            itMap = m_map.erase(itMapLRU);
+                        }
+                        else
+                        {
+                            m_map.erase(itMapLRU);
+                        }
+
+                        m_list.pop_back();
                     }
 
                     m_list.push_front(key);
-                    m_map.emplace(key, std::make_pair(value, m_list.begin()));
+
+                    try
+                    {
+                        m_map.emplace_hint(itMap, key, std::make_pair(value, m_list.begin()));
+                    }
+                    catch (...) { m_list.pop_front(); throw; }
                 }
 
                 result = true;
             }
-            else if (orAssign)
+            else PLUTO_UTILS_IF_CONSTEXPR (OrAssign)
             {
                 // Replace value in cache with new value
                 itMap->second.first = value;
@@ -146,25 +163,10 @@ namespace pluto
             return result;
         }
 
-        void move_to_front(typename map_type::iterator itMap)
+        inline void move_to_front(typename map_type::iterator itMap)
         {
             // Move item to front of most recently used list
-            auto itList{ itMap->second.second };
-            if (itList != m_list.begin())
-            {
-                m_list.erase(itList);
-                m_list.push_front(itMap->first);
-
-                itMap->second.second = m_list.begin();
-            }
-        }
-
-        void evict_lru()
-        {
-            // Evict least recently used item
-            auto itList{ --m_list.end() };
-            m_map.erase(*itList);
-            m_list.erase(itList);
+            m_list.splice(m_list.begin(), m_list, itMap->second.second);
         }
     };
 }
