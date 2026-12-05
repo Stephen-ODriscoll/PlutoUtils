@@ -226,8 +226,8 @@
 #define TEST_CHAR8_ELEM_ARRAYS_4(check, function, x, y, z) \
     do \
     { \
-        const auto u8str{ u8##x }; \
-        check(function(u8str, xSize, u8##y, ySize), u8str + z); \
+        const auto pChar8{ u8##x }; \
+        check(function(pChar8, xSize, u8##y, ySize), pChar8 + z); \
     } \
     while (false)
 #else
@@ -241,11 +241,11 @@
     { \
         TEST_CHAR8_ELEM_ARRAYS_4(check, function, x, y, z); \
         \
-        const auto u16str{ u##x }; \
-        check(function(u16str, xSize, u##y, ySize), u16str + z); \
+        const auto pChar16{ u##x }; \
+        check(function(pChar16, xSize, u##y, ySize), pChar16 + z); \
         \
-        const auto u32str{ U##x }; \
-        check(function(u32str, xSize, U##y, ySize), u32str + z); \
+        const auto pChar32{ U##x }; \
+        check(function(pChar32, xSize, U##y, ySize), pChar32 + z); \
     } \
     while(false)
 #else
@@ -259,11 +259,11 @@
         const auto xSize{ std::strlen(x) }; \
         const auto ySize{ std::strlen(y) }; \
         \
-        const auto str{ x }; \
-        check(function(str, xSize, y, ySize), str + z); \
+        const auto pChar{ x }; \
+        check(function(pChar, xSize, y, ySize), pChar + z); \
         \
-        const auto wstr{ L##x }; \
-        check(function(wstr, xSize, L##y, ySize), wstr + z); \
+        const auto pWChar{ L##x }; \
+        check(function(pWChar, xSize, L##y, ySize), pWChar + z); \
         \
         TEST_EXTRA_ELEM_ARRAYS_4(check, function, x, y, z); \
     } \
@@ -309,9 +309,9 @@
 #define TEST_CHAR8_STRINGS_2(check, function, x, y) \
     do \
     { \
-        std::u8string u8str{ u8##x }; \
-        function(u8str); \
-        check(u8str, u8##y); \
+        std::u8string u8string{ u8##x }; \
+        function(u8string); \
+        check(u8string, u8##y); \
     } \
     while (false)
 #else
@@ -325,13 +325,13 @@
     { \
         TEST_CHAR8_STRINGS_2(check, function, x, y); \
         \
-        std::u16string u16str{ u##x }; \
-        function(u16str); \
-        check(u16str, u##y); \
+        std::u16string u16string{ u##x }; \
+        function(u16string); \
+        check(u16string, u##y); \
         \
-        std::u32string u32str{ U##x }; \
-        function(u32str); \
-        check(u32str, U##y); \
+        std::u32string u32string{ U##x }; \
+        function(u32string); \
+        check(u32string, U##y); \
     } \
     while (false)
 #else
@@ -342,13 +342,13 @@
 #define TEST_ALL_STRINGS_2(check, function, x, y) \
     do \
     { \
-        std::string str{ x }; \
-        function(str); \
-        check(str, y); \
+        std::string string{ x }; \
+        function(string); \
+        check(string, y); \
         \
-        std::wstring wstr{ L##x }; \
-        function(wstr); \
-        check(wstr, L##y); \
+        std::wstring wstring{ L##x }; \
+        function(wstring); \
+        check(wstring, L##y); \
         \
         TEST_EXTRA_STRINGS_2(check, function, x, y); \
     } \
@@ -393,8 +393,8 @@
 #define TEST_CHAR8_STRINGS_4(check, function, x, y, z) \
     do \
     { \
-        std::u8string u8str{ u8##x }; \
-        check(function(u8str, u8##y), u8str.begin() + z); \
+        std::u8string u8string{ u8##x }; \
+        check(function(u8string, u8##y), u8string.begin() + z); \
     } \
     while (false)
 #else
@@ -408,11 +408,11 @@
     { \
         TEST_CHAR8_STRINGS_4(check, function, x, y, z); \
         \
-        std::u16string u16str{ u##x }; \
-        check(function(u16str, u##y), u16str.begin() + z); \
+        std::u16string u16string{ u##x }; \
+        check(function(u16string, u##y), u16string.begin() + z); \
         \
-        std::u32string u32str{ U##x }; \
-        check(function(u32str, U##y), u32str.begin() + z); \
+        std::u32string u32string{ U##x }; \
+        check(function(u32string, U##y), u32string.begin() + z); \
     } \
     while (false)
 #else
@@ -423,11 +423,11 @@
 #define TEST_ALL_STRINGS_4(check, function, x, y, z) \
     do \
     { \
-        std::string str{ x }; \
-        check(function(str, y), str.begin() + z); \
+        std::string string{ x }; \
+        check(function(string, y), string.begin() + z); \
         \
-        std::wstring wstr{ L##x }; \
-        check(function(wstr, L##y), wstr.begin() + z); \
+        std::wstring wstring{ L##x }; \
+        check(function(wstring, L##y), wstring.begin() + z); \
         \
         TEST_EXTRA_STRINGS_4(check, function, x, y, z); \
     } \
@@ -624,9 +624,9 @@
 #define TEST_CHAR8_STRINGS_9(check, function, x, y, z, a) \
     do \
     { \
-        std::u8string u8str{ u8##x }; \
-        function(u8str, u8##y, u8##z); \
-        check(u8str, u8##a); \
+        std::u8string u8string{ u8##x }; \
+        function(u8string, u8##y, u8##z); \
+        check(u8string, u8##a); \
     } \
     while (false)
 #else
@@ -640,13 +640,13 @@
     { \
         TEST_CHAR8_STRINGS_9(check, function, x, y, z, a); \
         \
-        std::u16string u16str{ u##x }; \
-        function(u16str, u##y, u##z); \
-        check(u16str, u##a); \
+        std::u16string u16string{ u##x }; \
+        function(u16string, u##y, u##z); \
+        check(u16string, u##a); \
         \
-        std::u32string u32str{ U##x }; \
-        function(u32str, U##y, U##z); \
-        check(u32str, U##a); \
+        std::u32string u32string{ U##x }; \
+        function(u32string, U##y, U##z); \
+        check(u32string, U##a); \
     } \
     while (false)
 #else
@@ -657,13 +657,13 @@
 #define TEST_ALL_STRINGS_9(check, function, x, y, z, a) \
     do \
     { \
-        std::string str{ x }; \
-        function(str, y, z); \
-        check(str, a); \
+        std::string string{ x }; \
+        function(string, y, z); \
+        check(string, a); \
         \
-        std::wstring wstr{ L##x }; \
-        function(wstr, L##y, L##z); \
-        check(wstr, L##a); \
+        std::wstring wstring{ L##x }; \
+        function(wstring, L##y, L##z); \
+        check(wstring, L##a); \
         \
         TEST_EXTRA_STRINGS_9(check, function, x, y, z, a); \
     } \
@@ -673,9 +673,9 @@
 #define TEST_CHAR8_STRINGS_10(check, function, x, y, z) \
     do \
     { \
-        std::u8string u8str{ u8##x }; \
-        function(u8str, u8##y); \
-        check(u8str, u8##z); \
+        std::u8string u8string{ u8##x }; \
+        function(u8string, u8##y); \
+        check(u8string, u8##z); \
     } \
     while (false)
 #else
@@ -689,13 +689,13 @@
     { \
         TEST_CHAR8_STRINGS_10(check, function, x, y, z); \
         \
-        std::u16string u16str{ u##x }; \
-        function(u16str, u##y); \
-        check(u16str, u##z); \
+        std::u16string u16string{ u##x }; \
+        function(u16string, u##y); \
+        check(u16string, u##z); \
         \
-        std::u32string u32str{ U##x }; \
-        function(u32str, U##y); \
-        check(u32str, U##z); \
+        std::u32string u32string{ U##x }; \
+        function(u32string, U##y); \
+        check(u32string, U##z); \
     } \
     while (false)
 #else
@@ -706,13 +706,13 @@
 #define TEST_ALL_STRINGS_10(check, function, x, y, z) \
     do \
     { \
-        std::string str{ x }; \
-        function(str, y); \
-        check(str, z); \
+        std::string string{ x }; \
+        function(string, y); \
+        check(string, z); \
         \
-        std::wstring wstr{ L##x }; \
-        function(wstr, L##y); \
-        check(wstr, L##z); \
+        std::wstring wstring{ L##x }; \
+        function(wstring, L##y); \
+        check(wstring, L##z); \
         \
         TEST_EXTRA_STRINGS_10(check, function, x, y, z); \
     } \
@@ -887,23 +887,23 @@ TEST_F(string_tests, test_str_use_char_array)
 
 TEST_F(string_tests, test_str_use_string)
 {
-    const std::string str{ "abcdef" };
+    const std::string string{ "abcdef" };
 
-    ASSERT_EQ(pluto::str(str), str);
+    ASSERT_EQ(pluto::str(string), string);
 }
 
 TEST_F(string_tests, test_str_use_values)
 {
-    const std::string str{ "1" };
+    const std::string string{ "1" };
 
-    ASSERT_EQ(pluto::str(1),    str);
-    ASSERT_EQ(pluto::str(1l),   str);
-    ASSERT_EQ(pluto::str(1ll),  str);
-    ASSERT_EQ(pluto::str(1u),   str);
-    ASSERT_EQ(pluto::str(1ul),  str);
-    ASSERT_EQ(pluto::str(1ull), str);
-    ASSERT_EQ(pluto::str(1.0),  str);
-    ASSERT_EQ(pluto::str(1.0f), str);
+    ASSERT_EQ(pluto::str(1),    string);
+    ASSERT_EQ(pluto::str(1l),   string);
+    ASSERT_EQ(pluto::str(1ll),  string);
+    ASSERT_EQ(pluto::str(1u),   string);
+    ASSERT_EQ(pluto::str(1ul),  string);
+    ASSERT_EQ(pluto::str(1ull), string);
+    ASSERT_EQ(pluto::str(1.0),  string);
+    ASSERT_EQ(pluto::str(1.0f), string);
 }
 
 TEST_F(string_tests, test_wstr_use_wchar_array)
@@ -916,23 +916,23 @@ TEST_F(string_tests, test_wstr_use_wchar_array)
 
 TEST_F(string_tests, test_wstr_use_wstring)
 {
-    const std::wstring wstr{ L"abcdef" };
+    const std::wstring wstring{ L"abcdef" };
 
-    ASSERT_EQ(pluto::wstr(wstr), wstr);
+    ASSERT_EQ(pluto::wstr(wstring), wstring);
 }
 
 TEST_F(string_tests, test_wstr_use_values)
 {
-    const std::wstring wstr{ L"1" };
+    const std::wstring wstring{ L"1" };
 
-    ASSERT_EQ(pluto::wstr(1),       wstr);
-    ASSERT_EQ(pluto::wstr(1l),      wstr);
-    ASSERT_EQ(pluto::wstr(1ll),     wstr);
-    ASSERT_EQ(pluto::wstr(1u),      wstr);
-    ASSERT_EQ(pluto::wstr(1ul),     wstr);
-    ASSERT_EQ(pluto::wstr(1ull),    wstr);
-    ASSERT_EQ(pluto::wstr(1.0),     wstr);
-    ASSERT_EQ(pluto::wstr(1.0f),    wstr);
+    ASSERT_EQ(pluto::wstr(1),       wstring);
+    ASSERT_EQ(pluto::wstr(1l),      wstring);
+    ASSERT_EQ(pluto::wstr(1ll),     wstring);
+    ASSERT_EQ(pluto::wstr(1u),      wstring);
+    ASSERT_EQ(pluto::wstr(1ul),     wstring);
+    ASSERT_EQ(pluto::wstr(1ull),    wstring);
+    ASSERT_EQ(pluto::wstr(1.0),     wstring);
+    ASSERT_EQ(pluto::wstr(1.0f),    wstring);
 }
 
 #if PLUTO_UTILS_HAS_CXX_20
@@ -947,9 +947,9 @@ TEST_F(string_tests, test_u8str_use_char8_array)
 
 TEST_F(string_tests, test_u8str_use_u8string)
 {
-    const std::u8string u8str{ u8"abcdef" };
+    const std::u8string u8string{ u8"abcdef" };
 
-    ASSERT_EQ(pluto::u8str(u8str), u8str);
+    ASSERT_EQ(pluto::u8str(u8string), u8string);
 }
 #endif
 
@@ -964,9 +964,9 @@ TEST_F(string_tests, test_u16str_use_char16_array)
 
 TEST_F(string_tests, test_u16str_use_u16string)
 {
-    const std::u16string u16str{ u"abcdef" };
+    const std::u16string u16string{ u"abcdef" };
 
-    ASSERT_EQ(pluto::u16str(u16str), u16str);
+    ASSERT_EQ(pluto::u16str(u16string), u16string);
 }
 
 TEST_F(string_tests, test_u32str_use_char32_array)
@@ -980,23 +980,23 @@ TEST_F(string_tests, test_u32str_use_char32_array)
 
 TEST_F(string_tests, test_u32str_use_u32string)
 {
-    const std::u32string u32str{ U"abcdef" };
+    const std::u32string u32string{ U"abcdef" };
 
-    ASSERT_EQ(pluto::u32str(u32str), u32str);
+    ASSERT_EQ(pluto::u32str(u32string), u32string);
 }
 
 TEST_F(string_tests, test_str_to_values_use_string)
 {
-    const std::string str{ "1" };
+    const std::string string{ "1" };
 
-    ASSERT_EQ(pluto::str_to<int>(str),                  1);
-    ASSERT_EQ(pluto::str_to<long>(str),                 1l);
-    ASSERT_EQ(pluto::str_to<long long>(str),            1ll);
-    ASSERT_EQ(pluto::str_to<unsigned int>(str),         1u);
-    ASSERT_EQ(pluto::str_to<unsigned long>(str),        1ul);
-    ASSERT_EQ(pluto::str_to<unsigned long long>(str),   1ull);
-    ASSERT_EQ(pluto::str_to<double>(str),               1.0);
-    ASSERT_EQ(pluto::str_to<float>(str),                1.0f);
+    ASSERT_EQ(pluto::str_to<int>(string),                   1);
+    ASSERT_EQ(pluto::str_to<long>(string),                  1l);
+    ASSERT_EQ(pluto::str_to<long long>(string),             1ll);
+    ASSERT_EQ(pluto::str_to<unsigned int>(string),          1u);
+    ASSERT_EQ(pluto::str_to<unsigned long>(string),         1ul);
+    ASSERT_EQ(pluto::str_to<unsigned long long>(string),    1ull);
+    ASSERT_EQ(pluto::str_to<double>(string),                1.0);
+    ASSERT_EQ(pluto::str_to<float>(string),                 1.0f);
 }
 
 TEST_F(string_tests, test_str_to_values_use_char_array)
@@ -1016,16 +1016,16 @@ TEST_F(string_tests, test_str_to_values_use_char_array)
 
 TEST_F(string_tests, test_wstr_to_values_use_wstring)
 {
-    const std::wstring wstr{ L"1" };
+    const std::wstring wstring{ L"1" };
 
-    ASSERT_EQ(pluto::wstr_to<int>(wstr),                1);
-    ASSERT_EQ(pluto::wstr_to<long>(wstr),               1l);
-    ASSERT_EQ(pluto::wstr_to<long long>(wstr),          1ll);
-    ASSERT_EQ(pluto::wstr_to<unsigned int>(wstr),       1u);
-    ASSERT_EQ(pluto::wstr_to<unsigned long>(wstr),      1ul);
-    ASSERT_EQ(pluto::wstr_to<unsigned long long>(wstr), 1ull);
-    ASSERT_EQ(pluto::wstr_to<double>(wstr),             1.0);
-    ASSERT_EQ(pluto::wstr_to<float>(wstr),              1.0f);
+    ASSERT_EQ(pluto::wstr_to<int>(wstring),                 1);
+    ASSERT_EQ(pluto::wstr_to<long>(wstring),                1l);
+    ASSERT_EQ(pluto::wstr_to<long long>(wstring),           1ll);
+    ASSERT_EQ(pluto::wstr_to<unsigned int>(wstring),        1u);
+    ASSERT_EQ(pluto::wstr_to<unsigned long>(wstring),       1ul);
+    ASSERT_EQ(pluto::wstr_to<unsigned long long>(wstring),  1ull);
+    ASSERT_EQ(pluto::wstr_to<double>(wstring),              1.0);
+    ASSERT_EQ(pluto::wstr_to<float>(wstring),               1.0f);
 }
 
 TEST_F(string_tests, test_wstr_to_values_use_wchar_array)
