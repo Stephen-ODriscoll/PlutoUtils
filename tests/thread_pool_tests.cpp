@@ -241,7 +241,7 @@ TEST_F(thread_pool_tests, test_run_sync_has_high_priority)
             }
         );
     }
-    
+
     std::atomic_bool done{ false };
     threadPool.run_sync(
         [&done]()
@@ -250,7 +250,7 @@ TEST_F(thread_pool_tests, test_run_sync_has_high_priority)
             done = true;
         }
     );
-    
+
     ASSERT_TRUE(counter < numTasks);
     ASSERT_TRUE(done);
 }

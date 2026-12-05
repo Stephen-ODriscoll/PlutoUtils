@@ -20,7 +20,7 @@ TEST_F(value_tests, test_abs)
     ASSERT_EQ(pluto::abs(2), 2);
     ASSERT_EQ(pluto::abs(-1), 1);
     ASSERT_EQ(pluto::abs(-2), 2);
-    
+
     ASSERT_EQ(pluto::abs(0.0), 0.0);
     ASSERT_EQ(pluto::abs(0.1), 0.1);
     ASSERT_EQ(pluto::abs(0.2), 0.2);
@@ -53,7 +53,7 @@ TEST_F(value_tests, test_min_no_predicate)
     ASSERT_EQ(pluto::min(-1, -1), -1);
     ASSERT_EQ(pluto::min(-1, -2), -2);
     ASSERT_EQ(pluto::min(-2, -1), -2);
-    
+
     ASSERT_EQ(pluto::min(0.1, 0.1), 0.1);
     ASSERT_EQ(pluto::min(0.1, 0.2), 0.1);
     ASSERT_EQ(pluto::min(0.2, 0.1), 0.1);
@@ -83,7 +83,7 @@ TEST_F(value_tests, test_min_use_predicate)
     ASSERT_EQ(pluto::min(-1, -1, pluto::is_less{}), -1);
     ASSERT_EQ(pluto::min(-1, -2, pluto::is_less{}), -2);
     ASSERT_EQ(pluto::min(-2, -1, pluto::is_less{}), -2);
-    
+
     ASSERT_EQ(pluto::min(0.1, 0.1, pluto::is_less{}), 0.1);
     ASSERT_EQ(pluto::min(0.1, 0.2, pluto::is_less{}), 0.1);
     ASSERT_EQ(pluto::min(0.2, 0.1, pluto::is_less{}), 0.1);

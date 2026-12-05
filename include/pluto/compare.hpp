@@ -91,7 +91,7 @@ namespace pluto
             return (facet.toupper(left) < facet.toupper(right));
         }
     };
-    
+
     template<class Elem>
     struct is_igreater
     {

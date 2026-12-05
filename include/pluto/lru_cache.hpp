@@ -30,7 +30,7 @@ namespace pluto
         std::size_t m_capacity;
         list_type   m_list{};
         map_type    m_map{};
-    
+
     public:
         inline explicit lru_cache(const std::size_t capacity) :
             m_capacity{ capacity } {}

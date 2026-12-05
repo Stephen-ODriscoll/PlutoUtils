@@ -48,7 +48,7 @@ namespace pluto
     {
         pluto::lower(&string[0], string.size(), locale);
     }
-    
+
     template<class Elem>
     PLUTO_UTILS_NODISCARD inline Elem upper(
         const Elem          elem,
