@@ -29,7 +29,7 @@ Or any subset of:
 #include <pluto/version.hpp>
 ```
 
-*Note: standard.hpp includes the whole C++ standard. It is not included when you include pluto.hpp*
+*Note: standard.hpp includes the entire C++ standard library. It is not included when you include pluto.hpp*
 
 This project also provides implementations of several Python built in functions, including str(), split(), replace(), join(), lstrip(), rstrip(), strip(), bin(), oct(), hex(), filter(), map(), slice(), len(), any(), all(), sum(), min(), max(), abs(), pow() and round().
 
