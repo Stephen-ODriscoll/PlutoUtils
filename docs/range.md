@@ -5,8 +5,11 @@
 
 ### range
 A class that stores a range from begin to end. Provides equality and overlapping checks. This may be a bit niche, but I've found it useful.
-1. Takes a begin and end of a range. You can specify the template argument for begin and end, but this should be implicit.
+1. Takes values for begin and end. You can specify the template argument, but this should be implicit.
 2. Takes another range for copying.
+
+#### value_type
+The type of begin and end.
 
 #### begin
 A public member variable representing the beginning of the range.

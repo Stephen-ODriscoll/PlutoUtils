@@ -12,13 +12,15 @@
 
 namespace pluto
 {
-    template<class T>
+    template<class Value>
     struct range
     {
-        T begin;
-        T end;
+        typedef Value value_type;
 
-        PLUTO_UTILS_CONSTEXPR range(const T& begin, const T& end) :
+        value_type begin;
+        value_type end;
+
+        PLUTO_UTILS_CONSTEXPR range(const value_type& begin, const value_type& end) :
             begin   { begin },
             end     { end } {}
 
