@@ -3,6 +3,9 @@
 
 ## version.hpp
 
+### PLUTO_UTILS_STRINGIFY
+This macro wraps quotes around a sequence of characters, or an expanded macro.
+
 ### PLUTO_UTILS_VERSION_MAJOR
 This macro represents the current major version of Pluto Utils.
 
