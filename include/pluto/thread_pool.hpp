@@ -111,7 +111,7 @@ namespace pluto
         std::condition_variable m_workersStableCondition{};
 
         action      m_onStop;
-        bool        m_isStopping;
+        bool        m_isRunning;
         std::size_t m_targetWorkersSize;
         std::size_t m_workingWorkersSize;
         std::size_t m_waitingWorkersSize;
@@ -119,7 +119,7 @@ namespace pluto
     public:
         explicit thread_pool(const std::size_t targetWorkersSize = std::thread::hardware_concurrency()) :
             m_onStop            { action::join_all },
-            m_isStopping        { false },
+            m_isRunning         { true },
             m_targetWorkersSize { targetWorkersSize },
             m_workingWorkersSize{ 0 },
             m_waitingWorkersSize{ 0 }
@@ -137,7 +137,7 @@ namespace pluto
         {
             {
                 const std::unique_lock<std::mutex> lock{ m_mutex };
-                m_isStopping = true;
+                m_isRunning = false;
             }
 
             m_workersCondition.notify_all();    // Wake the worker threads
@@ -245,7 +245,7 @@ namespace pluto
         {
             std::unique_lock<std::mutex> lock{ m_mutex };
 
-            if (!m_isStopping)
+            if (m_isRunning)
             {
                 m_targetWorkersSize = targetWorkersSize;
 
@@ -393,7 +393,7 @@ namespace pluto
         {
             std::unique_lock<std::mutex> lock{ m_mutex };
 
-            while (!m_isStopping)
+            while (m_isRunning)
             {
                 if (m_scheduledTasks.empty())
                 {
@@ -416,9 +416,9 @@ namespace pluto
         {
             std::unique_lock<std::mutex> lock{ m_mutex };
 
-            while (!m_isStopping || (m_onStop == action::complete_tasks && !m_waitingTasks.empty()))
+            while (m_isRunning || (m_onStop == action::complete_tasks && !m_waitingTasks.empty()))
             {
-                if (m_targetWorkersSize < m_workers.size() && !m_isStopping)
+                if (m_targetWorkersSize < m_workers.size() && m_isRunning)
                 {
                     auto it{ m_workers.find(std::this_thread::get_id()) };
                     it->second.detach();
