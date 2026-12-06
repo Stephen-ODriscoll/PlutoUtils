@@ -31,12 +31,19 @@
 #define LOG_TRC pluto::log_level::trc
 #define LOG_VRB pluto::log_level::vrb
 
+void custom_header_writer(std::ostream& stream)
+{
+    stream
+        << "[Timestamp] [PID:TID] [File Name:Line] [Level] Message\n"
+        << "------------------------------------------------------";
+}
+
 void custom_log_writer(std::ostream& stream, const pluto::log_entry& log)
 {
     const auto localTime{ pluto::local_time(pluto::logger::clock_type::to_time_t(log.time)) };
 
     const auto milliseconds{ std::chrono::duration_cast<std::chrono::milliseconds>(
-                log.time.time_since_epoch()).count() % 1'000 };
+        log.time.time_since_epoch()).count() % 1'000 };
 
     stream
         << "[" << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S.") << milliseconds << "] "
@@ -44,13 +51,6 @@ void custom_log_writer(std::ostream& stream, const pluto::log_entry& log)
         << "[" << pluto::file_name(log.source.file) << ":" << log.source.line << "] "
         << "[" << pluto::log_level_to_shortened(log.level) << "] "
         << log.message;
-}
-
-void custom_header_writer(std::ostream& stream)
-{
-    stream
-        << "[Timestamp] [PID:TID] [File Name:Line] [Level] Message\n"
-        << "------------------------------------------------------";
 }
 
 int main(int argc, char* argv[])
@@ -61,8 +61,8 @@ int main(int argc, char* argv[])
         .buffer_flush_size(200)
         .file_rotation_size(10'000) // 10 KB
         .file_rotation_limit(5)
-        .log_writer(custom_log_writer)
-        .header_writer(custom_header_writer);
+        .header_writer(custom_header_writer)
+        .log_writer(custom_log_writer);
 
     std::size_t numLogs{ 100 };
     for (std::size_t i{ 0 }; i < numLogs; ++i)

@@ -17,28 +17,6 @@
 
 #define LOG_STREAM(lvl, ...)    PLUTO_LOG_STREAM("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
 
-void custom_log_writer(std::ostream& stream, const pluto::log_entry& log)
-{
-    const auto localTime{ pluto::local_time(pluto::logger::clock_type::to_time_t(log.time)) };
-
-    const auto microseconds{ std::chrono::duration_cast<std::chrono::microseconds>(
-                log.time.time_since_epoch()).count() % 1'000'000 };
-
-    stream << std::right << std::setfill('0')
-        << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S.")
-        << std::setw(6) << microseconds << '|'
-        << std::setfill(' ')
-        << std::setw(7) << pluto::process_id() << '|'
-        << std::setw(7) << log.thread_id << '|'
-        << std::left
-        << std::setw(20) << std::string(pluto::file_name(log.source.file), 0, 20) << '|'
-        << std::right
-        << std::setw(5) << log.source.line << '|'
-        << std::left
-        << std::setw(20) << std::string(log.source.function, 0, 20) << '|'
-        << log.message;
-}
-
 void custom_header_writer(std::ostream& stream)
 {
     stream << std::left << std::setfill(' ')
@@ -60,11 +38,33 @@ void custom_header_writer(std::ostream& stream)
         << std::setfill(' ');
 }
 
+void custom_log_writer(std::ostream& stream, const pluto::log_entry& log)
+{
+    const auto localTime{ pluto::local_time(pluto::logger::clock_type::to_time_t(log.time)) };
+
+    const auto microseconds{ std::chrono::duration_cast<std::chrono::microseconds>(
+        log.time.time_since_epoch()).count() % 1'000'000 };
+
+    stream << std::right << std::setfill('0')
+        << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S.")
+        << std::setw(6) << microseconds << '|'
+        << std::setfill(' ')
+        << std::setw(7) << pluto::process_id() << '|'
+        << std::setw(7) << log.thread_id << '|'
+        << std::left
+        << std::setw(20) << std::string(pluto::file_name(log.source.file), 0, 20) << '|'
+        << std::right
+        << std::setw(5) << log.source.line << '|'
+        << std::left
+        << std::setw(20) << std::string(log.source.function, 0, 20) << '|'
+        << log.message;
+}
+
 int main(int argc, char* argv[])
 {
     pluto::logger::instance()
-        .log_writer(custom_log_writer)
-        .header_writer(custom_header_writer);
+        .header_writer(custom_header_writer)
+        .log_writer(custom_log_writer);
 
     std::size_t numLogs{ 100 };
     for (std::size_t i{ 0 }; i < numLogs; ++i)

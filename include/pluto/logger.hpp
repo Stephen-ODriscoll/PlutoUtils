@@ -83,12 +83,12 @@
 #define PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT 1
 #endif
 
-#ifndef PLUTO_LOGGER_INITIAL_LOG_WRITER
-#define PLUTO_LOGGER_INITIAL_LOG_WRITER pluto::logger::default_log_writer
-#endif
-
 #ifndef PLUTO_LOGGER_INITIAL_HEADER_WRITER
 #define PLUTO_LOGGER_INITIAL_HEADER_WRITER pluto::logger::default_header_writer
+#endif
+
+#ifndef PLUTO_LOGGER_INITIAL_LOG_WRITER
+#define PLUTO_LOGGER_INITIAL_LOG_WRITER pluto::logger::default_log_writer
 #endif
 
 #define PLUTO_LOG_WRITE_WITH(logger, file, level, ...) \
@@ -389,8 +389,8 @@ namespace pluto
         std::atomic_size_t      m_numDiscardedLogs  { 0 };
 
         mutable std::mutex                                      m_configMutex   {};
-        std::function<void(std::ostream&, const log_entry&)>    m_logWriter     { PLUTO_LOGGER_INITIAL_LOG_WRITER };
         std::function<void(std::ostream&)>                      m_headerWriter  { PLUTO_LOGGER_INITIAL_HEADER_WRITER };
+        std::function<void(std::ostream&, const log_entry&)>    m_logWriter     { PLUTO_LOGGER_INITIAL_LOG_WRITER };
 
     public:
         logger()
@@ -438,30 +438,6 @@ namespace pluto
             return instance;
         }
 
-        static void default_log_writer(std::ostream& stream, const log_entry& log)
-        {
-            const auto localTime{ pluto::local_time(pluto::logger::clock_type::to_time_t(log.time)) };
-
-            const auto microseconds{ std::chrono::duration_cast<std::chrono::microseconds>(
-                        log.time.time_since_epoch()).count() % 1'000'000 };
-
-            stream << std::right << std::setfill('0')
-                << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S.")
-                << std::setw(6) << microseconds << '|'
-                << std::setfill(' ')
-                << std::setw(7) << log.thread_id << '|'
-                << std::left
-                << std::setw(8) << pluto::log_level_to_title(log.level) << '|'
-    #if !PLUTO_LOGGER_HIDE_SOURCE_INFO
-                << std::setw(20) << std::string(pluto::file_name(log.source.file), 0, 20) << '|'
-                << std::right
-                << std::setw(5) << log.source.line << '|'
-                << std::left
-                << std::setw(20) << std::string(log.source.function, 0, 20) << '|'
-    #endif
-                << log.message;
-        }
-
         static void default_header_writer(std::ostream& stream)
         {
             stream << std::left << std::setfill(' ')
@@ -470,25 +446,49 @@ namespace pluto
                 << std::setw(7) << "TID" << '|'
                 << std::left
                 << std::setw(8) << pluto::log_level_to_title(log_level::header) << '|'
-    #if !PLUTO_LOGGER_HIDE_SOURCE_INFO
+#if !PLUTO_LOGGER_HIDE_SOURCE_INFO
                 << std::setw(20) << "File Name" << '|'
                 << std::right
                 << std::setw(5) << "Line" << '|'
                 << std::left
                 << std::setw(20) << "Function" << '|'
-    #endif
+#endif
                 << "Message" << '\n'
                 << std::setfill('-')
                 << std::setw(26) << "" << '+'
                 << std::setw(7) << "" << '+'
                 << std::setw(8) << "" << '+'
-    #if !PLUTO_LOGGER_HIDE_SOURCE_INFO
+#if !PLUTO_LOGGER_HIDE_SOURCE_INFO
                 << std::setw(20) << "" << '+'
                 << std::setw(5) << "" << '+'
                 << std::setw(20) << "" << '+'
-    #endif
+#endif
                 << std::setw(7) << ""
                 << std::setfill(' ');
+        }
+
+        static void default_log_writer(std::ostream& stream, const log_entry& log)
+        {
+            const auto localTime{ pluto::local_time(pluto::logger::clock_type::to_time_t(log.time)) };
+
+            const auto microseconds{ std::chrono::duration_cast<std::chrono::microseconds>(
+                log.time.time_since_epoch()).count() % 1'000'000 };
+
+            stream << std::right << std::setfill('0')
+                << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S.")
+                << std::setw(6) << microseconds << '|'
+                << std::setfill(' ')
+                << std::setw(7) << log.thread_id << '|'
+                << std::left
+                << std::setw(8) << pluto::log_level_to_title(log.level) << '|'
+#if !PLUTO_LOGGER_HIDE_SOURCE_INFO
+                << std::setw(20) << std::string(pluto::file_name(log.source.file), 0, 20) << '|'
+                << std::right
+                << std::setw(5) << log.source.line << '|'
+                << std::left
+                << std::setw(20) << std::string(log.source.function, 0, 20) << '|'
+#endif
+                << log.message;
         }
 
         PLUTO_UTILS_NODISCARD inline bool is_logging() const
@@ -536,16 +536,16 @@ namespace pluto
             return m_numDiscardedLogs.load();
         }
 
-        PLUTO_UTILS_NODISCARD inline std::function<void(std::ostream&, const log_entry&)> log_writer() const
-        {
-            const std::unique_lock<std::mutex> lock{ m_configMutex };
-            return m_logWriter;
-        }
-
         PLUTO_UTILS_NODISCARD inline std::function<void(std::ostream&)> header_writer() const
         {
             const std::unique_lock<std::mutex> lock{ m_configMutex };
             return m_headerWriter;
+        }
+
+        PLUTO_UTILS_NODISCARD inline std::function<void(std::ostream&, const log_entry&)> log_writer() const
+        {
+            const std::unique_lock<std::mutex> lock{ m_configMutex };
+            return m_logWriter;
         }
 
         inline logger& level(const log_level level)
@@ -597,17 +597,17 @@ namespace pluto
             return *this;
         }
 
-        inline logger& log_writer(const std::function<void(std::ostream&, const log_entry&)>& logWriter)
-        {
-            const std::unique_lock<std::mutex> lock{ m_configMutex };
-            m_logWriter = logWriter;
-            return *this;
-        }
-
         inline logger& header_writer(const std::function<void(std::ostream&)>& headerWriter)
         {
             const std::unique_lock<std::mutex> lock{ m_configMutex };
             m_headerWriter = headerWriter;
+            return *this;
+        }
+
+        inline logger& log_writer(const std::function<void(std::ostream&, const log_entry&)>& logWriter)
+        {
+            const std::unique_lock<std::mutex> lock{ m_configMutex };
+            m_logWriter = logWriter;
             return *this;
         }
 

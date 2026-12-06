@@ -12,8 +12,8 @@
 #define PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE 200
 #define PLUTO_LOGGER_INITIAL_FILE_ROTATION_SIZE 10'000 // 10 KB
 #define PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT 5
-#define PLUTO_LOGGER_INITIAL_LOG_WRITER custom_log_writer
 #define PLUTO_LOGGER_INITIAL_HEADER_WRITER custom_header_writer
+#define PLUTO_LOGGER_INITIAL_LOG_WRITER custom_log_writer
 
 #include <ostream>
 
@@ -22,9 +22,9 @@ namespace pluto
     struct log_entry;
 }
 
-void custom_log_writer(std::ostream& stream, const pluto::log_entry& log);
-
 void custom_header_writer(std::ostream& stream);
+
+void custom_log_writer(std::ostream& stream, const pluto::log_entry& log);
 
 #include <pluto/logger.hpp>
 
@@ -50,12 +50,19 @@ void custom_header_writer(std::ostream& stream);
 #define LOG_TRACE       pluto::log_level::trace
 #define LOG_VERBOSE     pluto::log_level::verbose
 
+void custom_header_writer(std::ostream& stream)
+{
+    stream
+        << "[Timestamp] [PID:TID] [File Name:Line] [Level] Message\n"
+        << "------------------------------------------------------";
+}
+
 void custom_log_writer(std::ostream& stream, const pluto::log_entry& log)
 {
     const auto localTime{ pluto::local_time(pluto::logger::clock_type::to_time_t(log.time)) };
 
     const auto milliseconds{ std::chrono::duration_cast<std::chrono::milliseconds>(
-                log.time.time_since_epoch()).count() % 1'000 };
+        log.time.time_since_epoch()).count() % 1'000 };
 
     stream
         << "[" << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S.") << milliseconds << "] "
@@ -63,13 +70,6 @@ void custom_log_writer(std::ostream& stream, const pluto::log_entry& log)
         << "[" << pluto::file_name(log.source.file) << ":" << log.source.line << "] "
         << "[" << pluto::log_level_to_shortened(log.level) << "] "
         << log.message;
-}
-
-void custom_header_writer(std::ostream& stream)
-{
-    stream
-        << "[Timestamp] [PID:TID] [File Name:Line] [Level] Message\n"
-        << "------------------------------------------------------";
 }
 
 int main(int argc, char* argv[])
