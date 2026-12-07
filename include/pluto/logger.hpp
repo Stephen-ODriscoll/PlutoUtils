@@ -373,22 +373,22 @@ namespace pluto
             bool                    dirsCreated { false };
         };
 
-        std::mutex                      m_loggingMutex      {};
+        mutable std::mutex              m_bufferMutex       {};
         std::thread                     m_loggingThread     {};
         std::condition_variable         m_loggingCondition  {};
         std::map<std::string, log_file> m_logFiles          {};
 
-        std::atomic_bool        m_isLogging         { true };
+        std::atomic_bool        m_isRunning         { true };
         std::atomic<log_level>  m_level             { PLUTO_LOGGER_INITIAL_LEVEL };
         std::atomic_bool        m_createDirs        { PLUTO_LOGGER_INITIAL_CREATE_DIRS };
         std::atomic_bool        m_writeHeader       { PLUTO_LOGGER_INITIAL_WRITE_HEADER };
-        std::atomic_size_t      m_bufferMaxSize     { PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE };
-        std::atomic_size_t      m_bufferFlushSize   { PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE };
+        std::size_t             m_bufferMaxSize     { PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE };
+        std::size_t             m_bufferFlushSize   { PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE };
         std::atomic_size_t      m_fileRotationSize  { PLUTO_LOGGER_INITIAL_FILE_ROTATION_SIZE };
         std::atomic_size_t      m_fileRotationLimit { PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT };
         std::atomic_size_t      m_numDiscardedLogs  { 0 };
 
-        mutable std::mutex                                      m_configMutex   {};
+        mutable std::mutex                                      m_writerMutex   {};
         std::function<void(std::ostream&)>                      m_headerWriter  { PLUTO_LOGGER_INITIAL_HEADER_WRITER };
         std::function<void(std::ostream&, const log_entry&)>    m_logWriter     { PLUTO_LOGGER_INITIAL_LOG_WRITER };
 
@@ -400,7 +400,11 @@ namespace pluto
 
         ~logger()
         {
-            m_isLogging.store(false);
+            {
+                const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+                m_isRunning.store(false);
+            }
+
             m_loggingCondition.notify_all();
 
             if (m_loggingThread.joinable())
@@ -491,9 +495,9 @@ namespace pluto
                 << log.message;
         }
 
-        PLUTO_UTILS_NODISCARD inline bool is_logging() const
+        PLUTO_UTILS_NODISCARD inline bool is_running() const
         {
-            return m_isLogging.load();
+            return m_isRunning.load();
         }
 
         PLUTO_UTILS_NODISCARD inline log_level level() const
@@ -513,12 +517,14 @@ namespace pluto
 
         PLUTO_UTILS_NODISCARD inline std::size_t buffer_max_size() const
         {
-            return m_bufferMaxSize.load();
+            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            return m_bufferMaxSize;
         }
 
         PLUTO_UTILS_NODISCARD inline std::size_t buffer_flush_size() const
         {
-            return m_bufferFlushSize.load();
+            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            return m_bufferFlushSize;
         }
 
         PLUTO_UTILS_NODISCARD inline std::size_t file_rotation_size() const
@@ -538,13 +544,13 @@ namespace pluto
 
         PLUTO_UTILS_NODISCARD inline std::function<void(std::ostream&)> header_writer() const
         {
-            const std::unique_lock<std::mutex> lock{ m_configMutex };
+            const std::unique_lock<std::mutex> lock{ m_writerMutex };
             return m_headerWriter;
         }
 
         PLUTO_UTILS_NODISCARD inline std::function<void(std::ostream&, const log_entry&)> log_writer() const
         {
-            const std::unique_lock<std::mutex> lock{ m_configMutex };
+            const std::unique_lock<std::mutex> lock{ m_writerMutex };
             return m_logWriter;
         }
 
@@ -568,13 +574,18 @@ namespace pluto
 
         inline logger& buffer_max_size(const std::size_t bufferMaxSize)
         {
-            m_bufferMaxSize.store(bufferMaxSize);
+            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            m_bufferMaxSize = bufferMaxSize;
             return *this;
         }
 
         inline logger& buffer_flush_size(const std::size_t bufferFlushSize)
         {
-            m_bufferFlushSize.store(bufferFlushSize);
+            {
+                const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+                m_bufferFlushSize = bufferFlushSize;
+            }
+
             m_loggingCondition.notify_one(); // wake the logging thread
             return *this;
         }
@@ -599,21 +610,21 @@ namespace pluto
 
         inline logger& header_writer(const std::function<void(std::ostream&)>& headerWriter)
         {
-            const std::unique_lock<std::mutex> lock{ m_configMutex };
+            const std::unique_lock<std::mutex> lock{ m_writerMutex };
             m_headerWriter = headerWriter;
             return *this;
         }
 
         inline logger& log_writer(const std::function<void(std::ostream&, const log_entry&)>& logWriter)
         {
-            const std::unique_lock<std::mutex> lock{ m_configMutex };
+            const std::unique_lock<std::mutex> lock{ m_writerMutex };
             m_logWriter = logWriter;
             return *this;
         }
 
         PLUTO_UTILS_NODISCARD inline bool should_log(const log_level logLevel) const
         {
-            return (is_logging() && level() <= logLevel);
+            return (is_running() && level() <= logLevel);
         }
 
         void write(
@@ -749,7 +760,7 @@ namespace pluto
             const auto logTime  { clock_type::now() };
             const auto threadID { pluto::thread_id() };
 
-            std::unique_lock<std::mutex> lock{ m_loggingMutex };
+            std::unique_lock<std::mutex> lock{ m_bufferMutex };
 
             auto it{ m_logFiles.find(logFile) };
             if (it == m_logFiles.end())
@@ -757,14 +768,13 @@ namespace pluto
                 it = m_logFiles.emplace(logFile, log_file{}).first;
             }
 
-            auto& buffer        { it->second.buffer };
-            auto bufferMaxSize  { buffer_max_size() };
+            auto& buffer{ it->second.buffer };
 
-            if (bufferMaxSize == 0 || buffer.size() < bufferMaxSize)
+            if (m_bufferMaxSize == 0 || buffer.size() < m_bufferMaxSize)
             {
                 buffer.emplace_front(logTime, threadID, logLevel, sourceInfo, std::move(message));
 
-                if (buffer_flush_size() <= buffer.size())
+                if (m_bufferFlushSize <= buffer.size())
                 {
                     // Unlock the mutex and wake the logging thread
                     lock.unlock();
@@ -778,15 +788,17 @@ namespace pluto
             }
         }
 
-        void open_file_stream(std::ofstream& fileStream, const pluto::filesystem::path& filePath) const
+        static std::ofstream open_file_stream(const pluto::filesystem::path& filePath)
         {
-            fileStream.open(filePath, (std::ios_base::ate | std::ios_base::app));
+            std::ofstream fileStream{ filePath, (std::ios_base::ate | std::ios_base::app) };
 
             if (!fileStream.is_open() || !fileStream.good())
             {
                 throw pluto::filesystem::filesystem_error{
-                    "pluto::logger failed to open file", std::make_error_code(std::errc::io_error) };
+                    "pluto::logger failed to open file", filePath, std::make_error_code(std::errc::io_error) };
             }
+
+            return fileStream;
         }
 
         void rotate_file(const pluto::filesystem::path& filePath) const
@@ -854,35 +866,38 @@ namespace pluto
                     dirsCreated = true;
                 }
 
-                const auto writeHeader{ write_header() };
-                const auto fileRotationSize{ file_rotation_size() };
+                const auto writeHeader      { write_header() };
+                const auto fileRotationSize { file_rotation_size() };
 
-                std::size_t fileSize{ 0 };
-                std::ofstream fileStream{};
-                open_file_stream(fileStream, filePath);
+                std::unique_lock<std::mutex> lock{ m_writerMutex };
+                const auto headerWriter { m_headerWriter };
+                const auto logWriter    { m_logWriter };
+                lock.unlock();
+
+                auto fileStream         { open_file_stream(filePath) };
+                bool shouldWriteHeader  { writeHeader && fileStream.tellp() == 0 };
 
                 while (itWritten != begin)
                 {
-                    fileSize = static_cast<std::size_t>(fileStream.tellp());
-
                     // Rotate file if needed
-                    if (fileRotationSize != 0 && fileRotationSize <= fileSize)
+                    if (fileRotationSize != 0 && fileRotationSize <= static_cast<std::size_t>(fileStream.tellp()))
                     {
                         fileStream.close();
                         rotate_file(filePath);
-                        open_file_stream(fileStream, filePath);
-                        fileSize = static_cast<std::size_t>(fileStream.tellp());
+                        fileStream = open_file_stream(filePath);
+                        shouldWriteHeader = (writeHeader && fileStream.tellp() == 0);
                     }
 
                     // Write header if needed
-                    if (writeHeader && fileSize == 0)
+                    if (shouldWriteHeader)
                     {
-                        header_writer()(fileStream);
+                        shouldWriteHeader = false;
+                        headerWriter(fileStream);
                         fileStream << '\n';
                     }
 
                     --itWritten;
-                    log_writer()(fileStream, *itWritten);
+                    logWriter(fileStream, *itWritten);
                     fileStream << '\n';
                 }
             }
@@ -894,9 +909,9 @@ namespace pluto
         void start_logging()
         {
             bool shouldWait{ false };
-            std::unique_lock<std::mutex> lock{ m_loggingMutex };
+            std::unique_lock<std::mutex> lock{ m_bufferMutex };
 
-            while (m_isLogging.load())
+            while (m_isRunning.load())
             {
                 if (shouldWait)
                 {
@@ -911,7 +926,7 @@ namespace pluto
                     {
                         auto& buffer{ logFilePair.second.buffer };
 
-                        if (!buffer.empty() && buffer_flush_size() <= buffer.size())
+                        if (!buffer.empty() && m_bufferFlushSize <= buffer.size())
                         {
                             auto& fileName      { logFilePair.first };
                             auto& filePath      { logFilePair.second.filePath };

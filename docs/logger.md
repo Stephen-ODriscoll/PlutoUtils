@@ -167,7 +167,7 @@ Takes a **std::ostream**. Writes the default header which labels the columns for
 #### default_log_writer()
 Takes a **std::ostream** and a [pluto::log_entry](#log_entry). Writes the default log details in a column format.
 
-#### is_logging()
+#### is_running()
 Returns a **bool** representing whether the logging thread is currently running.
 
 #### level()
