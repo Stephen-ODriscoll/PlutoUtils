@@ -531,7 +531,7 @@ namespace pluto
         }
 
         PLUTO_UTILS_NODISCARD inline std::size_t buffer_max_size() const
-        { // This comment fixes a bad diff. Remove after
+        {
             const std::unique_lock<std::mutex> lock{ m_bufferMutex };
             return m_bufferMaxSize;
         }
@@ -591,14 +591,14 @@ namespace pluto
         }
 
         inline logger& buffer_max_size(const std::size_t bufferMaxSize)
-        { // This comment fixes a bad diff. Remove after
+        {
             const std::unique_lock<std::mutex> lock{ m_bufferMutex };
             m_bufferMaxSize = bufferMaxSize;
             return *this;
-        } // This comment fixes a bad diff. Remove after
+        }
 
         inline logger& buffer_flush_size(const std::size_t bufferFlushSize)
-        { // This comment fixes a bad diff. Remove after
+        {
             {
                 const std::unique_lock<std::mutex> lock{ m_bufferMutex };
                 m_bufferFlushSize = bufferFlushSize;
@@ -606,7 +606,7 @@ namespace pluto
 
             m_loggingCondition.notify_one(); // wake the logging thread
             return *this;
-        } // This comment fixes a bad diff. Remove after
+        }
 
         inline logger& header_writer(const std::function<void(std::ostream&)>& headerWriter)
         {
