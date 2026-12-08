@@ -67,20 +67,20 @@
 #define PLUTO_LOGGER_INITIAL_WRITE_HEADER true
 #endif
 
-#ifndef PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE
-#define PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE 0 // 0 means unlimited
-#endif
-
-#ifndef PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE
-#define PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE 1
-#endif
-
 #ifndef PLUTO_LOGGER_INITIAL_FILE_ROTATION_SIZE
 #define PLUTO_LOGGER_INITIAL_FILE_ROTATION_SIZE 0 // 0 means no rotation (in bytes)
 #endif
 
 #ifndef PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT
 #define PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT 1
+#endif
+
+#ifndef PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE
+#define PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE 0 // 0 means unlimited
+#endif
+
+#ifndef PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE
+#define PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE 1
 #endif
 
 #ifndef PLUTO_LOGGER_INITIAL_HEADER_WRITER
@@ -373,20 +373,20 @@ namespace pluto
             bool                    dirsCreated { false };
         };
 
-        mutable std::mutex              m_bufferMutex       {};
-        std::thread                     m_loggingThread     {};
-        std::condition_variable         m_loggingCondition  {};
-        std::map<std::string, log_file> m_logFiles          {};
-
         std::atomic_bool        m_isRunning         { true };
         std::atomic<log_level>  m_level             { PLUTO_LOGGER_INITIAL_LEVEL };
         std::atomic_bool        m_createDirs        { PLUTO_LOGGER_INITIAL_CREATE_DIRS };
         std::atomic_bool        m_writeHeader       { PLUTO_LOGGER_INITIAL_WRITE_HEADER };
-        std::size_t             m_bufferMaxSize     { PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE };
-        std::size_t             m_bufferFlushSize   { PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE };
         std::atomic_size_t      m_fileRotationSize  { PLUTO_LOGGER_INITIAL_FILE_ROTATION_SIZE };
         std::atomic_size_t      m_fileRotationLimit { PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT };
         std::atomic_size_t      m_numDiscardedLogs  { 0 };
+
+        mutable std::mutex              m_bufferMutex       {};
+        std::thread                     m_loggingThread     {};
+        std::condition_variable         m_loggingCondition  {};
+        std::map<std::string, log_file> m_logFiles          {};
+        std::size_t                     m_bufferMaxSize     { PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE };
+        std::size_t                     m_bufferFlushSize   { PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE };
 
         mutable std::mutex                                      m_writerMutex   {};
         std::function<void(std::ostream&)>                      m_headerWriter  { PLUTO_LOGGER_INITIAL_HEADER_WRITER };
@@ -515,18 +515,6 @@ namespace pluto
             return m_writeHeader.load();
         }
 
-        PLUTO_UTILS_NODISCARD inline std::size_t buffer_max_size() const
-        {
-            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
-            return m_bufferMaxSize;
-        }
-
-        PLUTO_UTILS_NODISCARD inline std::size_t buffer_flush_size() const
-        {
-            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
-            return m_bufferFlushSize;
-        }
-
         PLUTO_UTILS_NODISCARD inline std::size_t file_rotation_size() const
         {
             return m_fileRotationSize.load();
@@ -540,6 +528,18 @@ namespace pluto
         PLUTO_UTILS_NODISCARD inline std::size_t num_discarded_logs() const
         {
             return m_numDiscardedLogs.load();
+        }
+
+        PLUTO_UTILS_NODISCARD inline std::size_t buffer_max_size() const
+        { // This comment fixes a bad diff. Remove after
+            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            return m_bufferMaxSize;
+        }
+
+        PLUTO_UTILS_NODISCARD inline std::size_t buffer_flush_size() const
+        {
+            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            return m_bufferFlushSize;
         }
 
         PLUTO_UTILS_NODISCARD inline std::function<void(std::ostream&)> header_writer() const
@@ -572,24 +572,6 @@ namespace pluto
             return *this;
         }
 
-        inline logger& buffer_max_size(const std::size_t bufferMaxSize)
-        {
-            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
-            m_bufferMaxSize = bufferMaxSize;
-            return *this;
-        }
-
-        inline logger& buffer_flush_size(const std::size_t bufferFlushSize)
-        {
-            {
-                const std::unique_lock<std::mutex> lock{ m_bufferMutex };
-                m_bufferFlushSize = bufferFlushSize;
-            }
-
-            m_loggingCondition.notify_one(); // wake the logging thread
-            return *this;
-        }
-
         inline logger& file_rotation_size(const std::size_t fileRotationSize)
         {
             m_fileRotationSize.store(fileRotationSize);
@@ -607,6 +589,24 @@ namespace pluto
             m_numDiscardedLogs.store(0);
             return *this;
         }
+
+        inline logger& buffer_max_size(const std::size_t bufferMaxSize)
+        { // This comment fixes a bad diff. Remove after
+            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            m_bufferMaxSize = bufferMaxSize;
+            return *this;
+        } // This comment fixes a bad diff. Remove after
+
+        inline logger& buffer_flush_size(const std::size_t bufferFlushSize)
+        { // This comment fixes a bad diff. Remove after
+            {
+                const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+                m_bufferFlushSize = bufferFlushSize;
+            }
+
+            m_loggingCondition.notify_one(); // wake the logging thread
+            return *this;
+        } // This comment fixes a bad diff. Remove after
 
         inline logger& header_writer(const std::function<void(std::ostream&)>& headerWriter)
         {

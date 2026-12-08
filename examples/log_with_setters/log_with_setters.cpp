@@ -57,10 +57,10 @@ int main(int argc, char* argv[])
 {
     pluto::logger::instance()
         .level(pluto::log_level::info)
-        .buffer_max_size(2'000)
-        .buffer_flush_size(200)
         .file_rotation_size(10'000) // 10 KB
         .file_rotation_limit(5)
+        .buffer_max_size(2'000)
+        .buffer_flush_size(200)
         .header_writer(custom_header_writer)
         .log_writer(custom_log_writer);
 

@@ -47,17 +47,17 @@ Define this macro as **false** to initially disable directory creation for log f
 ### PLUTO_LOGGER_INITIAL_WRITE_HEADER
 Define this macro as **false** to initially disable writing of the header for log files. See [write_header()](#write_header). Defaults to **true**.
 
-### PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE
-Define this macro to be a **std::size_t**. Sets the initial log buffer max size. See [buffer_max_size()](#buffer_max_size). Defaults to 0, which means unlimited.
-
-### PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE
-Define this macro to be a **std::size_t**. Sets the initial log buffer flush size. See [buffer_flush_size()](#buffer_flush_size). Defaults to 1.
-
 ### PLUTO_LOGGER_INITIAL_FILE_ROTATION_SIZE
 Define this macro to be a **std::size_t**. Sets the initial log file rotation size. See [file_rotation_size()](#file_rotation_size). Defaults to 0, which means no rotation (in bytes).
 
 ### PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT
 Define this macro to be a **std::size_t**. Sets the initial log file rotation limit. See [file_rotation_limit()](#file_rotation_limit). Defaults to 1.
+
+### PLUTO_LOGGER_INITIAL_BUFFER_MAX_SIZE
+Define this macro to be a **std::size_t**. Sets the initial log buffer max size. See [buffer_max_size()](#buffer_max_size). Defaults to 0, which means unlimited.
+
+### PLUTO_LOGGER_INITIAL_BUFFER_FLUSH_SIZE
+Define this macro to be a **std::size_t**. Sets the initial log buffer flush size. See [buffer_flush_size()](#buffer_flush_size). Defaults to 1.
 
 ### PLUTO_LOGGER_INITIAL_HEADER_WRITER
 Define this macro to be a **std::function\<void(std::ostream&)\>**. Sets the initial header writer. See [header_writer()](#header_writer). Defaults to [pluto::logger::default_header_writer()](#default_header_writer).
@@ -182,16 +182,6 @@ Returns a **bool** representing whether the logging thread is currently running.
 1. Returns a **bool** representing whether the logger is set to write the header which labels columns.
 2. Takes a **bool** and sets the logger to either write the header which labels columns or not.
 
-#### buffer_max_size()
-The max number of logs to store and feed to the logging thread. Lowering the log buffer max size will not shrink the log buffer, as this could interfere with the logging thread. Instead, new logs will be discarded until there is room for them. 0 means no limit.
-1. Returns a **std::size_t** representing the current log buffer max size.
-2. Takes a **std::size_t** and sets this to be the new log buffer max size.
-
-#### buffer_flush_size()
-The number of logs to store before waking the logging thread. 0 or 1 will wake the logging thread after each log is added to the buffer.
-1. Returns a **std::size_t** representing the current log buffer flush size.
-2. Takes a **std::size_t** and sets this to be the new log buffer flush size.
-
 #### file_rotation_size()
 The size of the file (in bytes) whereby, after this size is hit, the file will be rotated. Rotated means that the current file will have "_1" appended, and any other files will have their index incremented. 0 means no rotation, and log files will grow indefinitely.
 1. Returns a **std::size_t** representing the current log file rotation size.
@@ -210,6 +200,16 @@ Returns a **std::size_t** representing the current number of discarded logs.
 
 #### reset_num_discarded_logs()
 Resets the number of discarded logs back to 0. See [num_discarded_logs()](#num_discarded_logs).
+
+#### buffer_max_size()
+The max number of logs to store and feed to the logging thread. Lowering the log buffer max size will not shrink the log buffer, as this could interfere with the logging thread. Instead, new logs will be discarded until there is room for them. 0 means no limit.
+1. Returns a **std::size_t** representing the current log buffer max size.
+2. Takes a **std::size_t** and sets this to be the new log buffer max size.
+
+#### buffer_flush_size()
+The number of logs to store before waking the logging thread. 0 or 1 will wake the logging thread after each log is added to the buffer.
+1. Returns a **std::size_t** representing the current log buffer flush size.
+2. Takes a **std::size_t** and sets this to be the new log buffer flush size.
 
 #### header_writer()
 1. Returns a **std::function\<void(std::ostream&)\>** representing the current header writer.
