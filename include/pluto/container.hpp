@@ -191,14 +191,25 @@ namespace pluto
         return pluto::map<Container<Destination>, Container<Sources...>, Function>(source, function);
     }
 
-#if PLUTO_UTILS_HAS_CXX_17
+    template<class Container>
+    PLUTO_UTILS_NODISCARD_CONSTEXPR auto len(const Container& container) -> decltype(container.size())
+    {
+        return container.size();
+    }
+
+    template<class Elem, std::size_t Size>
+    PLUTO_UTILS_NODISCARD_CONSTEXPR std::size_t len(const Elem(&)[Size])
+    {
+        return Size;
+    }
+
     template<class Container>
     PLUTO_UTILS_NODISCARD_CONSTEXPR Container slice(
         const Container&    container,
         long long           start,
         long long           stop)
     {
-        const auto size{ static_cast<long long>(std::size(container)) };
+        const auto size{ static_cast<long long>(pluto::len(container)) };
 
         if (start < 0)          { start += size; if (start < 0) { start = 0; } }
         if (stop < 0)           { stop += size; }
@@ -221,13 +232,6 @@ namespace pluto
     {
         return pluto::slice(container, 0, stop);
     }
-
-    template<class Container>
-    PLUTO_UTILS_NODISCARD_CONSTEXPR auto len(const Container& container)
-    {
-        return std::size(container);
-    }
-#endif
 
     template<class Container, class Predicate = pluto::is_true>
     PLUTO_UTILS_NODISCARD_CONSTEXPR bool any(

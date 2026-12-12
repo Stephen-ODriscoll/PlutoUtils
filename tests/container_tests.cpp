@@ -395,7 +395,19 @@ TEST_F(container_tests, test_map_no_destination)
     ASSERT_EQ(pluto::map(unmappedSet, [](int x) { return x * 10; }), mappedSet);
 }
 
-#if PLUTO_UTILS_HAS_CXX_17
+TEST_F(container_tests, test_len)
+{
+    int array[10]{};
+    ASSERT_EQ(pluto::len(array), 10);
+
+    std::vector<int> vector{};
+    for (int i{ 0 }; i < 100;)
+    {
+        vector.push_back(i);
+        ASSERT_EQ(pluto::len(vector), ++i);
+    }
+}
+
 TEST_F(container_tests, test_slice)
 {
     const std::vector<int> unslicedVector   { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
@@ -419,20 +431,6 @@ TEST_F(container_tests, test_slice)
     ASSERT_EQ(pluto::slice(unslicedVector, -9, 6), resultVector);
     ASSERT_EQ(pluto::slice(unslicedVector, -9, -4), resultVector);
 }
-
-TEST_F(container_tests, test_len)
-{
-    int array[10]{};
-    ASSERT_EQ(pluto::len(array), 10);
-
-    std::vector<int> vector{};
-    for (int i{ 0 }; i < 100;)
-    {
-        vector.push_back(i);
-        ASSERT_EQ(pluto::len(vector), ++i);
-    }
-}
-#endif
 
 TEST_F(container_tests, test_any)
 {

@@ -10,11 +10,8 @@
 
 #include <limits>
 #include <random>
-#include <cassert>
-#include <iterator>
-#include <algorithm>
 
-#include "version.hpp"
+#include "container.hpp"
 
 // Configurable with a macro
 #ifndef PLUTO_RANDOM_ENGINE_TYPE
@@ -83,14 +80,12 @@ namespace pluto
             return rand_range<Value>(0, stop);
         }
 
-#if PLUTO_UTILS_HAS_CXX_17
         template<class Container>
         inline auto& choice(const Container& container)
         {
-            typedef decltype(std::size(container)) Size;
-            return *(std::next(std::begin(container), rand_range<Size>(0, std::size(container))));
+            typedef decltype(pluto::len(container)) Size;
+            return *(std::next(std::begin(container), rand_range<Size>(0, pluto::len(container))));
         }
-#endif
 
         template<class Container>
         inline void shuffle(Container& container)

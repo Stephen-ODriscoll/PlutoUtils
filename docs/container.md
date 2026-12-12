@@ -79,17 +79,15 @@ Takes a container and a function. Calls the function on every element in the con
 2. Requires a template argument for the destination container. Takes a container for source and a function. Calls the function on every element to map it from source to destination using **std::transform()**. Returns a destination container.
 3. Takes a container for source and a function. Automatically deduces the destination container using the source container and the return of the function. Calls the function on every element to map it from source to destination using **std::transform()**. Returns a destination container.
 
+### len()
+1. Takes a container. Returns the length of that container using the same approach as **std::size()**.
+2. Takes an array of elements. Returns the length of that array using the same approach as **std::size()**.
+
 ### slice()
 1. Takes a container and **long long**s for start and stop. Returns a new container.
-    - Requires C++ 17 or above.
     - If start or stop are negative, they are counted back from the end of the container. If they fall outside the range of the container, then 0 or the container size is used.
 2. Takes a container and a **long long** for stop. Returns a new container.
-    - Requires C++ 17 or above.
     - If stop is negative, it is counted back from the end of the container. If it falls outside the range of the container, then 0 or the container size is used.
-
-### len()
-Takes a container. Returns the size of that container using **std::size()**.
-- Requires C++ 17 or above.
 
 ### any()
 Takes a container and an optional predicate. Returns a **bool** representing whether any element equates to **true**.
