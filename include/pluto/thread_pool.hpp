@@ -296,7 +296,7 @@ namespace pluto
             const signed char               priority = PLUTO_THREAD_POOL_PRIORITY_HIGH)
         {
             std::promise<void> promise{};
-            run_async([&task, &promise]
+            run_async([&task, &promise]()
                 {
                     task();
                     promise.set_value();

@@ -395,7 +395,7 @@ namespace pluto
     public:
         logger()
         {
-            m_loggingThread = std::thread(&logger::start_logging, this);
+            m_loggingThread = std::thread{ &logger::start_logging, this };
         }
 
         ~logger()

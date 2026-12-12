@@ -2,12 +2,11 @@
 [Back to README](../README.md#documentation)
 
 ## lru_cache.hpp
-
-### lru_cache
-Least Recently Used Cache. A class with a key-value based cache and a max capacity. The least recently used record is evicted on insert when the cache is full.
+Least Recently Used key-value based cache with a max capacity. The least recently used record is evicted on insert when the cache is full.
 
 When a key is queried using get, or updated with insert_or_assign, that key will move to the front of the least recently used list and live for longer in the cache.
 
+### lru_cache
 Requires template arguments for the key and value. Takes a **std::size_t** for initial max capacity.
 
 #### key_type
