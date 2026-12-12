@@ -9,6 +9,7 @@
 #define PLUTO_UTILS_SCOPE_HPP
 
 #include <stack>
+#include <vector>
 #include <utility>
 #include <exception>
 #include <functional>
@@ -19,7 +20,9 @@ namespace pluto
 {
     class on_scope_exit
     {
-        std::stack<std::function<void()>> m_tasks{};
+        typedef std::stack<std::function<void()>, std::vector<std::function<void()>>> stack_type;
+
+        stack_type m_tasks{};
 
     public:
         inline on_scope_exit() = default;
@@ -62,9 +65,11 @@ namespace pluto
 
     class on_scope_success
     {
-        std::stack<std::function<void()>>   m_tasks{};
+        typedef std::stack<std::function<void()>, std::vector<std::function<void()>>> stack_type;
+
+        stack_type  m_tasks{};
 #if PLUTO_UTILS_HAS_CXX_17
-        const int                           m_uncaughtExceptions{ std::uncaught_exceptions() };
+        const int   m_uncaughtExceptions{ std::uncaught_exceptions() };
 #endif
 
     public:
@@ -115,9 +120,11 @@ namespace pluto
 
     class on_scope_fail
     {
-        std::stack<std::function<void()>>   m_tasks{};
+        typedef std::stack<std::function<void()>, std::vector<std::function<void()>>> stack_type;
+
+        stack_type  m_tasks{};
 #if PLUTO_UTILS_HAS_CXX_17
-        const int                           m_uncaughtExceptions{ std::uncaught_exceptions() };
+        const int   m_uncaughtExceptions{ std::uncaught_exceptions() };
 #endif
 
     public:

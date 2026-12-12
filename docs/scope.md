@@ -16,6 +16,9 @@ Tasks are run in reverse order of being added, like destructors.
 1. Takes no arguments and creates a blank stack of tasks to perform on scope exit.
 2. Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope exit.
 
+#### stack_type
+The type of the stack.
+
 #### add()
 Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope exit.
 
@@ -23,12 +26,18 @@ Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of ta
 1. Takes no arguments and creates a blank stack of tasks to perform on scope success.
 2. Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope success.
 
+#### stack_type
+The type of the stack.
+
 #### add()
 Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope success.
 
 ### on_scope_fail
 1. Takes no arguments and creates a blank stack of tasks to perform on scope fail.
 2. Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope fail.
+
+#### stack_type
+The type of the stack.
 
 #### add()
 Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope fail.
