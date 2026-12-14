@@ -207,7 +207,7 @@ The max number of logs to store and feed to the logging thread. Lowering the log
 2. Takes a **std::size_t** and sets this to be the new log buffer max size.
 
 #### buffer_flush_size()
-The number of logs to store before waking the logging thread. 0 or 1 will wake the logging thread after each log is added to the buffer.
+The number of logs to store before waking the logging thread. 0 or 1 will wake the logging thread after each log is added to the buffer. A flush size larger than [buffer_max_size()](#buffer_max_size) will cause all logs to be discarded once the buffer is full.
 1. Returns a **std::size_t** representing the current log buffer flush size.
 2. Takes a **std::size_t** and sets this to be the new log buffer flush size.
 

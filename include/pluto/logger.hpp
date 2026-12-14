@@ -599,12 +599,16 @@ namespace pluto
 
         inline logger& buffer_flush_size(const std::size_t bufferFlushSize)
         {
+            std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            auto oldBufferFlushSize{ m_bufferFlushSize };
+            m_bufferFlushSize = bufferFlushSize;
+
+            if (m_bufferFlushSize < oldBufferFlushSize)
             {
-                const std::unique_lock<std::mutex> lock{ m_bufferMutex };
-                m_bufferFlushSize = bufferFlushSize;
+                lock.unlock();
+                m_loggingCondition.notify_one(); // Wake the logging thread
             }
 
-            m_loggingCondition.notify_one(); // wake the logging thread
             return *this;
         }
 
@@ -776,9 +780,8 @@ namespace pluto
 
                 if (m_bufferFlushSize <= buffer.size())
                 {
-                    // Unlock the mutex and wake the logging thread
                     lock.unlock();
-                    m_loggingCondition.notify_one();
+                    m_loggingCondition.notify_one(); // Wake the logging thread
                 }
             }
             else
