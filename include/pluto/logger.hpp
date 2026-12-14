@@ -530,6 +530,14 @@ namespace pluto
             return m_numDiscardedLogs.load();
         }
 
+        PLUTO_UTILS_NODISCARD inline std::size_t buffer_size(const std::string& logFile) const
+        {
+            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+
+            auto it{ m_logFiles.find(logFile) };
+            return ((it == m_logFiles.end()) ? 0 : it->second.buffer.size());
+        }
+
         PLUTO_UTILS_NODISCARD inline std::size_t buffer_max_size() const
         {
             const std::unique_lock<std::mutex> lock{ m_bufferMutex };

@@ -201,6 +201,9 @@ Returns a **std::size_t** representing the current number of discarded logs.
 #### reset_num_discarded_logs()
 Resets the number of discarded logs back to 0. See [num_discarded_logs()](#num_discarded_logs).
 
+#### buffer_size()
+Takes a **std::string** for the log file. Returns a **std::size_t** representing the current log buffer size.
+
 #### buffer_max_size()
 The max number of logs to store and feed to the logging thread. Lowering the log buffer max size will not shrink the log buffer, as this could interfere with the logging thread. Instead, new logs will be discarded until there is room for them. 0 means no limit.
 1. Returns a **std::size_t** representing the current log buffer max size.
