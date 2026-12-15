@@ -20,7 +20,7 @@ TEST_F(stopwatch_tests, test_sanity)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::this_thread::sleep_for(std::chrono::seconds{ 1 });
 
     stopwatch.stop();
     ASSERT_FALSE(stopwatch.is_running());
@@ -33,7 +33,7 @@ TEST_F(stopwatch_tests, test_construct_stopped)
     pluto::stopwatch stopwatch{};
     ASSERT_FALSE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time{ stopwatch.time() };
     ASSERT_FALSE(stopwatch.is_running());
@@ -45,7 +45,7 @@ TEST_F(stopwatch_tests, test_construct_started)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time{ stopwatch.time() };
     ASSERT_TRUE(stopwatch.is_running());
@@ -57,7 +57,7 @@ TEST_F(stopwatch_tests, test_copy_constructor)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.stop();
     ASSERT_FALSE(stopwatch.is_running());
@@ -73,13 +73,13 @@ TEST_F(stopwatch_tests, test_time_call_does_not_start)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.stop();
     auto time1{ stopwatch.time() };
     ASSERT_FALSE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time2{ stopwatch.time() };
     ASSERT_FALSE(stopwatch.is_running());
@@ -91,12 +91,12 @@ TEST_F(stopwatch_tests, test_time_call_does_not_stop)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time1{ stopwatch.time() };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time2{ stopwatch.time() };
     ASSERT_TRUE(stopwatch.is_running());
@@ -108,7 +108,7 @@ TEST_F(stopwatch_tests, test_reset)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.reset();
     ASSERT_FALSE(stopwatch.is_running());
@@ -133,7 +133,7 @@ TEST_F(stopwatch_tests, test_restart_does_restart)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time1{ stopwatch.time() };
     ASSERT_TRUE(stopwatch.is_running());
@@ -149,12 +149,12 @@ TEST_F(stopwatch_tests, test_start_does_not_restart)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time1{ stopwatch.time() };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.start();
     auto time2{ stopwatch.time() };
@@ -167,13 +167,13 @@ TEST_F(stopwatch_tests, test_stop_when_stopped_no_change)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.stop();
     auto time1{ stopwatch.time() };
     ASSERT_FALSE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.stop();
     auto time2{ stopwatch.time() };
@@ -186,7 +186,7 @@ TEST_F(stopwatch_tests, test_stop_then_restart_does_restart)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.stop();
     auto time1{ stopwatch.time() };
@@ -205,7 +205,7 @@ TEST_F(stopwatch_tests, test_stop_then_start_does_not_restart)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     stopwatch.stop();
     auto time1{ stopwatch.time() };
@@ -214,7 +214,7 @@ TEST_F(stopwatch_tests, test_stop_then_start_does_not_restart)
     stopwatch.start();
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time2{ stopwatch.time() };
     ASSERT_TRUE(stopwatch.is_running());
@@ -226,12 +226,12 @@ TEST_F(stopwatch_tests, test_stop_and_time_when_stopped_no_change)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time1{ stopwatch.stop_and_time() };
     ASSERT_FALSE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time2{ stopwatch.stop_and_time() };
     ASSERT_FALSE(stopwatch.is_running());
@@ -243,7 +243,7 @@ TEST_F(stopwatch_tests, test_stop_and_time_then_restart_does_restart)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time1{ stopwatch.stop_and_time() };
     ASSERT_FALSE(stopwatch.is_running());
@@ -261,7 +261,7 @@ TEST_F(stopwatch_tests, test_stop_and_time_then_start_does_not_restart)
     pluto::stopwatch stopwatch{ true };
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time1{ stopwatch.stop_and_time() };
     ASSERT_FALSE(stopwatch.is_running());
@@ -269,7 +269,7 @@ TEST_F(stopwatch_tests, test_stop_and_time_then_start_does_not_restart)
     stopwatch.start();
     ASSERT_TRUE(stopwatch.is_running());
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto time2{ stopwatch.stop_and_time() };
     ASSERT_FALSE(stopwatch.is_running());

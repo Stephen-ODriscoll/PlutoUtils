@@ -33,7 +33,7 @@ TEST_F(thread_pool_tests, test_sanity)
     ASSERT_EQ(threadPool.tasks_size(), 1);
 
     threadPool.target_workers_size(1);
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
     ASSERT_EQ(threadPool.workers_size(), 1);
     ASSERT_EQ(threadPool.target_workers_size(), 1);
     ASSERT_EQ(threadPool.working_workers_size(), 0);
@@ -64,7 +64,7 @@ TEST_F(thread_pool_tests, test_on_stop_join_all)
             threadPool.run_async(
                 [&counter]()
                 {
-                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
                     ++counter;
                 }
             );
@@ -93,7 +93,7 @@ TEST_F(thread_pool_tests, test_on_stop_complete_tasks)
             threadPool.run_async(
                 [&counter]()
                 {
-                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
                     ++counter;
                 }
             );
@@ -111,7 +111,7 @@ TEST_F(thread_pool_tests, test_native_handles)
     ASSERT_EQ(threadPool.working_workers_size(), 0);
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     auto nativeHandles{ threadPool.native_handles() };
     ASSERT_EQ(nativeHandles.size(), threadPool.workers_size());
@@ -133,13 +133,13 @@ TEST_F(thread_pool_tests, test_run_async)
         threadPool.run_async(
             [&counter]()
             {
-                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
                 ++counter;
             }
         );
     }
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
     ASSERT_TRUE(0 < threadPool.working_workers_size());
     ASSERT_TRUE(0 < threadPool.waiting_tasks_size());
@@ -182,14 +182,14 @@ TEST_F(thread_pool_tests, test_run_at)
 
     std::atomic_bool done{ false };
     threadPool.run_at(
-        (pluto::thread_pool::clock_type::now() + std::chrono::milliseconds(1)),
+        (pluto::thread_pool::clock_type::now() + std::chrono::milliseconds{ 1 }),
         [&done]()
         {
             done = true;
         }
     );
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 50 });
 
     ASSERT_EQ(threadPool.working_workers_size(), 0);
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
@@ -206,14 +206,14 @@ TEST_F(thread_pool_tests, test_run_after)
 
     std::atomic_bool done{ false };
     threadPool.run_after(
-        std::chrono::milliseconds(1),
+        std::chrono::milliseconds{ 1 },
         [&done]()
         {
             done = true;
         }
     );
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 50 });
 
     ASSERT_EQ(threadPool.working_workers_size(), 0);
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
@@ -236,7 +236,7 @@ TEST_F(thread_pool_tests, test_run_sync_has_high_priority)
         threadPool.run_async(
             [&counter]()
             {
-                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
                 ++counter;
             }
         );
@@ -246,7 +246,7 @@ TEST_F(thread_pool_tests, test_run_sync_has_high_priority)
     threadPool.run_sync(
         [&done]()
         {
-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
             done = true;
         }
     );
@@ -264,14 +264,14 @@ TEST_F(thread_pool_tests, test_scheduler_exits_and_is_restarted)
 
     std::atomic_size_t counter{ 0 };
     threadPool.run_after(
-        std::chrono::milliseconds(1),
+        std::chrono::milliseconds{ 1 },
         [&counter]()
         {
             ++counter;
         }
     );
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 50 });
 
     ASSERT_EQ(threadPool.working_workers_size(), 0);
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
@@ -279,14 +279,14 @@ TEST_F(thread_pool_tests, test_scheduler_exits_and_is_restarted)
     ASSERT_EQ(counter, 1);
 
     threadPool.run_after(
-        std::chrono::milliseconds(1),
+        std::chrono::milliseconds{ 1 },
         [&counter]()
         {
             ++counter;
         }
     );
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 50 });
 
     ASSERT_EQ(threadPool.working_workers_size(), 0);
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
@@ -309,7 +309,7 @@ TEST_F(thread_pool_tests, test_wait_until_no_tasks_waiting)
         threadPool.run_async(
             [&counter]()
             {
-                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
                 ++counter;
             }
         );
@@ -335,7 +335,7 @@ TEST_F(thread_pool_tests, test_wait_until_all_tasks_complete)
         threadPool.run_async(
             [&counter]()
             {
-                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
                 ++counter;
             }
         );

@@ -67,7 +67,7 @@ protected:
 
 std::size_t count_logs()
 {
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 50 });
 
     std::string lastLog{};
     std::size_t logCount{ 0 };
@@ -86,7 +86,7 @@ std::size_t count_logs()
 
 std::string last_log()
 {
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds{ 50 });
 
     std::string lastLog{};
     std::ifstream logFile{ LOG_FILE };

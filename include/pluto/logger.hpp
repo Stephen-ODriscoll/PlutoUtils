@@ -486,11 +486,11 @@ namespace pluto
                 << std::left
                 << std::setw(8) << pluto::log_level_to_title(log.level) << '|'
 #if !PLUTO_LOGGER_HIDE_SOURCE_INFO
-                << std::setw(20) << std::string(pluto::file_name(log.source.file), 0, 20) << '|'
+                << std::setw(20) << std::string{ pluto::file_name(log.source.file), 0, 20 } << '|'
                 << std::right
                 << std::setw(5) << log.source.line << '|'
                 << std::left
-                << std::setw(20) << std::string(log.source.function, 0, 20) << '|'
+                << std::setw(20) << std::string{ log.source.function, 0, 20 } << '|'
 #endif
                 << log.message;
         }

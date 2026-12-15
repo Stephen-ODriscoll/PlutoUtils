@@ -303,7 +303,7 @@ namespace pluto
     template<class Value>
     PLUTO_UTILS_NODISCARD inline Value str_to(const char* const pChar, const std::size_t size)
     {
-        return pluto::str_to<Value>(std::string(pChar, size));
+        return pluto::str_to<Value>(std::string{ pChar, size });
     }
 
     template<class Value>
@@ -317,7 +317,7 @@ namespace pluto
     template<class Value>
     PLUTO_UTILS_NODISCARD inline Value wstr_to(const wchar_t* const pWChar, const std::size_t size)
     {
-        return pluto::wstr_to<Value>(std::wstring(pWChar, size));
+        return pluto::wstr_to<Value>(std::wstring{ pWChar, size });
     }
 
     template<class Elem, class Predicate = pluto::is_equal>

@@ -67,15 +67,15 @@ int main(int argc, char* argv[])
     std::size_t numLogs{ 100 };
     for (std::size_t i{ 0 }; i < numLogs; ++i)
     {
-        LOG_WRITE(LOG_FTL, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_CRT, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_ERR, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_WRN, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_NTC, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_INF, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_DBG, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_TRC, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
-        LOG_WRITE(LOG_VRB, std::string("Log write ") + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_FTL, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_CRT, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_ERR, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_WRN, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_NTC, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_INF, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_DBG, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_TRC, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
+        LOG_WRITE(LOG_VRB, std::string{ "Log write " } + std::to_string(i) + " of " + std::to_string(numLogs));
     }
 
     for (std::size_t i{ 0 }; i < numLogs; ++i)
@@ -119,7 +119,7 @@ int main(int argc, char* argv[])
         LOG_STREAM(LOG_VRB, "Log stream " << i << " of " << numLogs);
     }
 
-    std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::this_thread::sleep_for(std::chrono::seconds{ 1 });
 
     LOG_STREAM(LOG_INF, "Num logs discarded:" << pluto::logger::instance().num_discarded_logs());
 
