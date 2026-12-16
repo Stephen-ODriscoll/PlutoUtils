@@ -9,13 +9,13 @@
 
 #define LOG_WRITE(lvl, ...) PLUTO_LOG_WRITE("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
 
-#define LOG_WRITEF(lvl, ...)    PLUTO_LOG_WRITEF("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
+#define LOG_WRITEF(lvl, ...) PLUTO_LOG_WRITEF("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
 
 #if PLUTO_UTILS_HAS_FORMAT
-#define LOG_FORMAT(lvl, ...)    PLUTO_LOG_FORMAT("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
+#define LOG_FORMAT(lvl, ...) PLUTO_LOG_FORMAT("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
 #endif
 
-#define LOG_STREAM(lvl, ...)    PLUTO_LOG_STREAM("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
+#define LOG_STREAM(lvl, ...) PLUTO_LOG_STREAM("logs/log_"#lvl".log", pluto::log_level::lvl, __VA_ARGS__)
 
 void custom_header_writer(std::ostream& stream)
 {

@@ -30,15 +30,15 @@ void custom_log_writer(std::ostream& stream, const pluto::log_entry& log);
 
 #define LOG_FILE "logs/log_with_macros.log"
 
-#define LOG_WRITE(level, ...)   PLUTO_LOG_WRITE(LOG_FILE, level, __VA_ARGS__)
+#define LOG_WRITE(level, ...) PLUTO_LOG_WRITE(LOG_FILE, level, __VA_ARGS__)
 
-#define LOG_WRITEF(level, ...)  PLUTO_LOG_WRITEF(LOG_FILE, level, __VA_ARGS__)
+#define LOG_WRITEF(level, ...) PLUTO_LOG_WRITEF(LOG_FILE, level, __VA_ARGS__)
 
 #if PLUTO_UTILS_HAS_FORMAT
-#define LOG_FORMAT(level, ...)  PLUTO_LOG_FORMAT(LOG_FILE, level, __VA_ARGS__)
+#define LOG_FORMAT(level, ...) PLUTO_LOG_FORMAT(LOG_FILE, level, __VA_ARGS__)
 #endif
 
-#define LOG_STREAM(level, ...)  PLUTO_LOG_STREAM(LOG_FILE, level, __VA_ARGS__)
+#define LOG_STREAM(level, ...) PLUTO_LOG_STREAM(LOG_FILE, level, __VA_ARGS__)
 
 #define LOG_FATAL       pluto::log_level::fatal
 #define LOG_CRITICAL    pluto::log_level::critical
