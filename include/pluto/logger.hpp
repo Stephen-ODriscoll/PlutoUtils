@@ -600,8 +600,16 @@ namespace pluto
 
         inline logger& buffer_max_size(const std::size_t bufferMaxSize)
         {
-            const std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            std::unique_lock<std::mutex> lock{ m_bufferMutex };
+            auto oldBufferMaxSize{ m_bufferMaxSize };
             m_bufferMaxSize = bufferMaxSize;
+
+            if (m_bufferMaxSize < m_bufferFlushSize && m_bufferMaxSize < oldBufferMaxSize)
+            {
+                lock.unlock();
+                m_loggingCondition.notify_one(); // Wake the logging thread
+            }
+
             return *this;
         }
 
@@ -786,7 +794,7 @@ namespace pluto
             {
                 buffer.emplace_front(logTime, threadID, logLevel, sourceInfo, std::move(message));
 
-                if (m_bufferFlushSize <= buffer.size())
+                if (m_bufferFlushSize <= buffer.size() || buffer.size() == m_bufferMaxSize)
                 {
                     lock.unlock();
                     m_loggingCondition.notify_one(); // Wake the logging thread
@@ -937,7 +945,8 @@ namespace pluto
                     {
                         auto& buffer{ logFilePair.second.buffer };
 
-                        if (!buffer.empty() && m_bufferFlushSize <= buffer.size())
+                        if (!buffer.empty() && (m_bufferFlushSize <= buffer.size() ||
+                            (m_bufferMaxSize != 0 && m_bufferMaxSize <= buffer.size())))
                         {
                             auto& fileName      { logFilePair.first };
                             auto& filePath      { logFilePair.second.filePath };
