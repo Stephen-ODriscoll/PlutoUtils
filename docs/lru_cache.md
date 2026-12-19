@@ -26,7 +26,7 @@ Returns a **std::size_t** representing the number of records in the cache.
 
 #### capacity()
 1. Returns a **std::size_t** representing the max capacity of the cache.
-2. Takes a **std::size_t** new max capacity for the cache. If this new max capacity is less than the current one, it will evict until the size equals the new capacity. If this new max capacity is 0, then [clear](#clear) is called.
+2. Takes a **std::size_t** new max capacity for the cache. If this new max capacity is less than the cache size, it will evict until the size equals the new capacity. If this new max capacity is 0, then [clear](#clear) is called.
 
 #### empty()
 Returns a **bool** representing whether the cache is empty.

@@ -18,7 +18,7 @@ A public member variable representing the beginning of the range.
 A public member variable representing the end of the range.
 
 #### size()
-Returns a **std::size_t** representing the size of the range, i.e. the difference between begin and end.
+Returns the size of the range, i.e. the difference between begin and end.
 
 #### is_equal()
 Takes another **pluto::range**. Returns a **bool** representing whether they are equal.
