@@ -267,15 +267,15 @@ TEST_F(logger_tests, test_writef_writes_all_logs)
     std::size_t numLogs{ 100 };
     for (std::size_t i{ 0 }; i < numLogs; ++i)
     {
-        LOG_WRITEF_FATAL("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_CRITICAL("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_ERROR("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_WARNING("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_NOTICE("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_INFO("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_DEBUG("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_TRACE("Log message %z of %z", i, numLogs);
-        LOG_WRITEF_VERBOSE("Log message %z of %z", i, numLogs);
+        LOG_WRITEF_FATAL("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_CRITICAL("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_ERROR("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_WARNING("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_NOTICE("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_INFO("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_DEBUG("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_TRACE("Log message %zu of %zu", i, numLogs);
+        LOG_WRITEF_VERBOSE("Log message %zu of %zu", i, numLogs);
     }
 
     ASSERT_EQ(count_logs(), 902); // +2 for header
