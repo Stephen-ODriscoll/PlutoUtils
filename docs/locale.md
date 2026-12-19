@@ -19,4 +19,4 @@ Returns a reference to a local static **std::locale** for the system locale. Def
 Returns a reference to a local static **std::locale** for the default locale. See [PLUTO_LOCALE_DEFAULT_LOCALE](#PLUTO_LOCALE_DEFAULT_LOCALE). Define [PLUTO_LOCALE_NO_STATIC](#PLUTO_LOCALE_NO_STATIC) as 1 to avoid using local statics.
 
 ### use_facet()
-Requires a template argument for the elements. Takes a **std::locale**. Returns a reference to its **std::ctype** facet using **std::use_facet**.
+Requires a template argument for the elements. Takes a **std::locale**. Returns a reference to its **std::ctype** facet using **std::use_facet()**.

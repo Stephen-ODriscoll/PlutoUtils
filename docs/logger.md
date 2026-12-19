@@ -231,12 +231,12 @@ Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for t
 - If [PLUTO_LOGGER_HIDE_SOURCE_INFO](#PLUTO_LOGGER_HIDE_SOURCE_INFO) is 1, then source info can be omitted.
 
 #### writef()
-Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for the log level, a [pluto::source_info](#source_info) for the source info, a **const char\*** for the scheme and any number of additional arguments. Message creation is done by **std::vsnprintf**.
+Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for the log level, a [pluto::source_info](#source_info) for the source info, a **const char\*** for the scheme and any number of additional arguments. Message creation is done by **std::vsnprintf()**.
 - Adds the created log message to the corresponding log file buffer, if the level should be logged.
 - If [PLUTO_LOGGER_HIDE_SOURCE_INFO](#PLUTO_LOGGER_HIDE_SOURCE_INFO) is 1, then source info can be omitted.
 
 #### format()
-Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for the log level, a [pluto::source_info](#source_info) for the source info, a **std::format_string\<\>** for the scheme and any number of additional arguments. Message creation is done by **std::vformat**.
+Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for the log level, a [pluto::source_info](#source_info) for the source info, a **std::format_string\<\>** for the scheme and any number of additional arguments. Message creation is done by **std::vformat()**.
 - Requires C++ 20 or above, and **std::format**.
 - Adds the created log message to the corresponding log file buffer, if the level should be logged.
 - If [PLUTO_LOGGER_HIDE_SOURCE_INFO](#PLUTO_LOGGER_HIDE_SOURCE_INFO) is 1, then source info can be omitted.

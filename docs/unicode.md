@@ -6,7 +6,7 @@ When referring to strings, this includes **std::string**, **std::wstring**, **st
 
 Whether **std::wstring** is treated as UTF-16 or UTF-32 is dependent on [PLUTO_UTILS_HAS_32_BIT_WCHAR](./version.md#PLUTO_UTILS_HAS_32_BIT_WCHAR).
 
-The Unicode endianness is expected to match the system endianness; UTF-16BE and UTF-32BE on big-endian systems, and UTF-16LE and UTF-32LE on little-endian systems.
+The Unicode endianness is expected to match the system endianness: UTF-16BE and UTF-32BE on big-endian systems, and UTF-16LE and UTF-32LE on little-endian systems.
 
 Tested against the same behaviour on Python for all valid Unicode characters, 0 to 0x10FFFF. All conversions are tested by unit tests.
 
