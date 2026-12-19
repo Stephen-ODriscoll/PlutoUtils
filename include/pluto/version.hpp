@@ -68,17 +68,23 @@
 #endif
 
 #ifndef PLUTO_UTILS_HAS_FORMAT
-#if PLUTO_UTILS_HAS_CXX_20 && __has_include(<format>)
+#if PLUTO_UTILS_HAS_CXX_20
+#if __has_include(<format>)
 #define PLUTO_UTILS_HAS_FORMAT 1
-#else
+#endif
+#endif
+#ifndef PLUTO_UTILS_HAS_FORMAT
 #define PLUTO_UTILS_HAS_FORMAT 0
 #endif
 #endif
 
 #ifndef PLUTO_UTILS_HAS_SOURCE_LOCATION
-#if PLUTO_UTILS_HAS_CXX_20 && __has_include(<source_location>)
+#if PLUTO_UTILS_HAS_CXX_20
+#if __has_include(<source_location>)
 #define PLUTO_UTILS_HAS_SOURCE_LOCATION 1
-#else
+#endif
+#endif
+#ifndef PLUTO_UTILS_HAS_SOURCE_LOCATION
 #define PLUTO_UTILS_HAS_SOURCE_LOCATION 0
 #endif
 #endif
