@@ -84,11 +84,11 @@
 #endif
 
 #ifndef PLUTO_LOGGER_INITIAL_HEADER_WRITER
-#define PLUTO_LOGGER_INITIAL_HEADER_WRITER pluto::logger::default_header_writer
+#define PLUTO_LOGGER_INITIAL_HEADER_WRITER nullptr
 #endif
 
 #ifndef PLUTO_LOGGER_INITIAL_LOG_WRITER
-#define PLUTO_LOGGER_INITIAL_LOG_WRITER pluto::logger::default_log_writer
+#define PLUTO_LOGGER_INITIAL_LOG_WRITER nullptr
 #endif
 
 #define PLUTO_LOG_WRITE_WITH(logger, file, level, ...) \
@@ -889,8 +889,8 @@ namespace pluto
                 const auto fileRotationSize { file_rotation_size() };
 
                 std::unique_lock<std::mutex> lock{ m_writerMutex };
-                const auto headerWriter { m_headerWriter };
-                const auto logWriter    { m_logWriter };
+                const auto headerWriter { m_headerWriter ? m_headerWriter : default_header_writer };
+                const auto logWriter    { m_logWriter ? m_logWriter : default_log_writer };
                 lock.unlock();
 
                 auto fileStream         { open_file_stream(filePath) };

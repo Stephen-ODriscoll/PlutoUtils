@@ -60,10 +60,10 @@ Define this macro to be a **std::size_t**. Sets the initial log buffer max size.
 Define this macro to be a **std::size_t**. Sets the initial log buffer flush size. See [buffer_flush_size()](#buffer_flush_size). Defaults to 1.
 
 ### PLUTO_LOGGER_INITIAL_HEADER_WRITER
-Define this macro to be a **std::function\<void(std::ostream&)\>**. Sets the initial header writer. See [header_writer()](#header_writer). Defaults to [pluto::logger::default_header_writer()](#default_header_writer).
+Define this macro to be a **std::function\<void(std::ostream&)\>**. Sets the initial header writer. See [header_writer()](#header_writer). Defaults to **nullptr**, which means [pluto::logger::default_header_writer()](#default_header_writer).
 
 ### PLUTO_LOGGER_INITIAL_LOG_WRITER
-Define this macro to be a **std::function\<void(std::ostream&, const log_entry&)\>**. Sets the initial log writer. See [log_writer()](#log_writer). Defaults to [pluto::logger::default_log_writer()](#default_log_writer).
+Define this macro to be a **std::function\<void(std::ostream&, const log_entry&)\>**. Sets the initial log writer. See [log_writer()](#log_writer). Defaults to **nullptr**, which means [pluto::logger::default_log_writer()](#default_log_writer).
 
 ### PLUTO_LOG_WRITE_WITH
 Definition that takes a logger, a file, a level and any number of additional arguments and passes them to [write()](#write) on the logger.
@@ -215,10 +215,12 @@ The number of logs to store before waking the logging thread. 0 or 1 will wake t
 2. Takes a **std::size_t** and sets this to be the new log buffer flush size.
 
 #### header_writer()
+The function that writes the start of every log file when enabled. **nullptr** means [pluto::logger::default_header_writer()](#default_header_writer).
 1. Returns a **std::function\<void(std::ostream&)\>** representing the current header writer.
 2. Takes a **std::function\<void(std::ostream&)\>** and sets this to be the new header writer.
 
 #### log_writer()
+The function that writes the desired details for every log entry. **nullptr** means [pluto::logger::default_log_writer()](#default_log_writer).
 1. Returns a **std::function\<void(std::ostream&, const log_entry&)\>** representing the current log writer.
 2. Takes a **std::function\<void(std::ostream&, const log_entry&)\>** and sets this to be the new log writer.
 
