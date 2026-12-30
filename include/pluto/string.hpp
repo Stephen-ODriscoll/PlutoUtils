@@ -14,6 +14,10 @@
 
 #include "container.hpp"
 
+#if PLUTO_UTILS_HAS_FORMAT
+#include <format>
+#endif
+
 #ifndef PLUTO_STRING_OVERLOAD_FOR_UNICODE
 #ifdef _WIN32
 #define PLUTO_STRING_OVERLOAD_FOR_UNICODE 1
@@ -237,9 +241,22 @@ namespace pluto
     template<class Value>
     PLUTO_UTILS_NODISCARD inline std::string str(const Value& value)
     {
-        std::ostringstream ss{};
-        ss << std::boolalpha << value;
-        return ss.str();
+#if PLUTO_UTILS_HAS_FORMAT
+#if PLUTO_UTILS_HAS_CXX_23
+        if constexpr (std::formattable<Value, char>)
+#else
+        if constexpr (std::is_default_constructible_v<std::formatter<std::remove_cvref_t<Value>, char>>)
+#endif
+        {
+            return std::format("{}", value);
+        }
+        else
+#endif
+        {
+            std::ostringstream ss{};
+            ss << std::boolalpha << value;
+            return ss.str();
+        }
     }
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::wstring wstr(const wchar_t* const pWChar, const std::size_t size)
@@ -255,9 +272,22 @@ namespace pluto
     template<class Value>
     PLUTO_UTILS_NODISCARD inline std::wstring wstr(const Value& value)
     {
-        std::wostringstream ss{};
-        ss << std::boolalpha << value;
-        return ss.str();
+#if PLUTO_UTILS_HAS_FORMAT
+#if PLUTO_UTILS_HAS_CXX_23
+        if constexpr (std::formattable<Value, wchar_t>)
+#else
+        if constexpr (std::is_default_constructible_v<std::formatter<std::remove_cvref_t<Value>, wchar_t>>)
+#endif
+        {
+            return std::format(L"{}", value);
+        }
+        else
+#endif
+        {
+            std::wostringstream ss{};
+            ss << std::boolalpha << value;
+            return ss.str();
+        }
     }
 
 #if PLUTO_UTILS_HAS_CXX_20

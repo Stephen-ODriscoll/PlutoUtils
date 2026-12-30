@@ -36,12 +36,18 @@ Define this macro as 1 to enable overloads for Unicode strings, or 0 to disable 
 ### str()
 1. Takes a pointer to the start of a **char** array and the array size. Returns a **std::string** created using the array.
 2. Takes a **std::string**. Returns a copy of that **std::string**.
-3. Takes 1 argument that can be anything. Returns a **std::string** gotten by converting the argument using a string stream.
+3. Takes 1 argument that can be anything. Returns a **std::string** gotten by converting the argument.
+    - Converts formattable types using **std::format()**.
+        - Requires C++ 20 or above, and **std::format**.
+    - Converts all other types using a string stream.
 
 ### wstr()
 1. Takes a pointer to the start of a **wchar_t** array and the array size. Returns a **std::wstring** created using the array.
 2. Takes a **std::wstring**. Returns a copy of that **std::wstring**.
-3. Takes 1 argument that can be anything. Returns a **std::wstring** gotten by converting the argument using a wide string stream.
+3. Takes 1 argument that can be anything. Returns a **std::wstring** gotten by converting the argument.
+    - Converts formattable types using **std::format()**.
+        - Requires C++ 20 or above, and **std::format**.
+    - Converts all other types using a wide string stream.
 
 ### u8str()
 1. Takes a pointer to the start of a **char8_t** array and the array size. Returns a **std::u8string** created using the array.
