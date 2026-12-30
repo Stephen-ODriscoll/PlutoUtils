@@ -71,7 +71,7 @@ TEST_F(thread_pool_tests, test_on_stop_join_all)
         }
     }
 
-    ASSERT_TRUE(counter < numTasks);
+    ASSERT_LT(counter, numTasks);
 }
 
 TEST_F(thread_pool_tests, test_on_stop_complete_tasks)
@@ -141,9 +141,9 @@ TEST_F(thread_pool_tests, test_run_async)
 
     std::this_thread::sleep_for(std::chrono::milliseconds{ 1 });
 
-    ASSERT_TRUE(0 < threadPool.working_workers_size());
-    ASSERT_TRUE(0 < threadPool.waiting_tasks_size());
-    ASSERT_TRUE(counter < numTasks);
+    ASSERT_LT(0, threadPool.working_workers_size());
+    ASSERT_LT(0, threadPool.waiting_tasks_size());
+    ASSERT_LT(counter, numTasks);
 }
 
 TEST_F(thread_pool_tests, test_run_sync)
@@ -168,7 +168,7 @@ TEST_F(thread_pool_tests, test_run_sync)
         );
     }
 
-    ASSERT_TRUE(threadPool.working_workers_size() <= 1);
+    ASSERT_LE(threadPool.working_workers_size(), 1);
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
     ASSERT_EQ(counter, numTasks);
 }
@@ -251,7 +251,7 @@ TEST_F(thread_pool_tests, test_run_sync_has_high_priority)
         }
     );
 
-    ASSERT_TRUE(counter < numTasks);
+    ASSERT_LT(counter, numTasks);
     ASSERT_TRUE(done);
 }
 
@@ -316,7 +316,7 @@ TEST_F(thread_pool_tests, test_wait_until_no_tasks_waiting)
     }
 
     threadPool.wait_until_no_tasks_waiting();
-    ASSERT_TRUE((numTasks - counter) <= threadPool.working_workers_size());
+    ASSERT_LE((numTasks - counter), threadPool.working_workers_size());
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
 }
 

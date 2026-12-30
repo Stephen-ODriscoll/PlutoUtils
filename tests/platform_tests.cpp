@@ -33,13 +33,13 @@ TEST_F(platform_tests, test_file_name_forward_slash)
 TEST_F(platform_tests, test_process_id)
 {
     auto processID{ pluto::process_id() };
-    ASSERT_TRUE(0 < processID);
+    ASSERT_LT(0, processID);
 }
 
 TEST_F(platform_tests, test_thread_id)
 {
     auto threadID{ pluto::thread_id() };
-    ASSERT_TRUE(0 < threadID);
+    ASSERT_LT(0, threadID);
 
 #ifdef _WIN32
     std::size_t tid{};

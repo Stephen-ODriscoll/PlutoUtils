@@ -13,8 +13,8 @@
     do \
     { \
         const auto number{ result }; \
-        ASSERT_TRUE(minimum <= number); \
-        ASSERT_TRUE(number <= maximum); \
+        ASSERT_LE(minimum, number); \
+        ASSERT_LE(number, maximum); \
     } \
     while (false)
 
@@ -22,8 +22,8 @@
     do \
     { \
         const auto number{ result }; \
-        ASSERT_TRUE(start <= number); \
-        ASSERT_TRUE(number < stop); \
+        ASSERT_LE(start, number); \
+        ASSERT_LT(number, stop); \
     } \
     while (false)
 
