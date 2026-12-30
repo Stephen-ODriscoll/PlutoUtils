@@ -49,18 +49,20 @@ namespace pluto
         {
             return (((endR - beginR) <= (endL - beginL)) && pluto::equals_same_size(beginR, endR, beginL, predicate));
         }
+        else
 #endif
-
-        auto itL{ beginL };
-        for (auto itR{ beginR }; itR != endR; ++itL, ++itR)
         {
-            if (itL == endL || !predicate(*itL, *itR))
+            auto itL{ beginL };
+            for (auto itR{ beginR }; itR != endR; ++itL, ++itR)
             {
-                return false;
+                if (itL == endL || !predicate(*itL, *itR))
+                {
+                    return false;
+                }
             }
-        }
 
-        return true;
+            return true;
+        }
     }
 
     template<class IteratorLeft, class IteratorRight, class Predicate = pluto::is_equal>
@@ -77,18 +79,20 @@ namespace pluto
             const auto sizeR{ endR - beginR };
             return ((sizeR <= (endL - beginL)) && pluto::equals_same_size(beginR, endR, (endL - sizeR), predicate));
         }
+        else
 #endif
-
-        auto itL{ endL };
-        for (auto itR{ endR }; itR != beginR;)
         {
-            if (itL == beginL || !predicate(*(--itL), *(--itR)))
+            auto itL{ endL };
+            for (auto itR{ endR }; itR != beginR;)
             {
-                return false;
+                if (itL == beginL || !predicate(*(--itL), *(--itR)))
+                {
+                    return false;
+                }
             }
-        }
 
-        return true;
+            return true;
+        }
     }
 
     template<class Iterator, class Elem>
