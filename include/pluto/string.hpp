@@ -238,7 +238,7 @@ namespace pluto
     PLUTO_UTILS_NODISCARD inline std::string str(const Value& value)
     {
         std::ostringstream ss{};
-        ss << value;
+        ss << std::boolalpha << value;
         return ss.str();
     }
 
@@ -256,7 +256,7 @@ namespace pluto
     PLUTO_UTILS_NODISCARD inline std::wstring wstr(const Value& value)
     {
         std::wostringstream ss{};
-        ss << value;
+        ss << std::boolalpha << value;
         return ss.str();
     }
 
@@ -296,7 +296,7 @@ namespace pluto
     PLUTO_UTILS_NODISCARD inline Value str_to(const std::string& string)
     {
         Value value{};
-        std::istringstream{ string } >> value;
+        std::istringstream{ string } >> std::boolalpha >> value;
         return value;
     }
 
@@ -310,7 +310,7 @@ namespace pluto
     PLUTO_UTILS_NODISCARD inline Value wstr_to(const std::wstring& wstring)
     {
         Value value{};
-        std::wistringstream{ wstring } >> value;
+        std::wistringstream{ wstring } >> std::boolalpha >> value;
         return value;
     }
 
