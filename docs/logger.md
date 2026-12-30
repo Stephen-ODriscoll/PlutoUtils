@@ -179,8 +179,8 @@ Returns a **bool** representing whether the logging thread is currently running.
 2. Takes a **bool** and sets the logger to either create the directory chain for a log file if it doesn't exist or not.
 
 #### write_header()
-1. Returns a **bool** representing whether the logger is set to write the header which labels columns.
-2. Takes a **bool** and sets the logger to either write the header which labels columns or not.
+1. Returns a **bool** representing whether the logger is set to write a header at the start of every log file.
+2. Takes a **bool** and sets the logger to either write a header at the start of every log file or not.
 
 #### file_rotation_size()
 The size of the file (in bytes) whereby, after this size is hit, the file will be rotated. Rotated means that the current file will have "_1" appended, and any other files will have their index incremented. 0 means no rotation, and log files will grow indefinitely.

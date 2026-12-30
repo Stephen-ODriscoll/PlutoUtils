@@ -53,7 +53,7 @@ class unicode_tests : public testing::Test
 
 std::string write_bytes(const std::string& bytes)
 {
-    return pluto::map_join(pluto::split(bytes), "", [](const std::string& byte)
+    return pluto::map_join(pluto::split(bytes, " "), "", [](const std::string& byte)
         {
             return std::string(1, static_cast<char>(std::stoi(byte, nullptr, 0x10)));
         }

@@ -628,17 +628,17 @@ namespace pluto
             return *this;
         }
 
-        inline logger& header_writer(const std::function<void(std::ostream&)>& headerWriter)
+        inline logger& header_writer(std::function<void(std::ostream&)> headerWriter)
         {
             const std::unique_lock<std::mutex> lock{ m_writerMutex };
-            m_headerWriter = headerWriter;
+            m_headerWriter = std::move(headerWriter);
             return *this;
         }
 
-        inline logger& log_writer(const std::function<void(std::ostream&, const log_entry&)>& logWriter)
+        inline logger& log_writer(std::function<void(std::ostream&, const log_entry&)> logWriter)
         {
             const std::unique_lock<std::mutex> lock{ m_writerMutex };
-            m_logWriter = logWriter;
+            m_logWriter = std::move(logWriter);
             return *this;
         }
 

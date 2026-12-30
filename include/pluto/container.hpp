@@ -318,7 +318,7 @@ namespace pluto
         decltype(&*std::begin(container)) pResult{};
         for (auto& elem : container)
         {
-            if (!pResult || (elem < *pResult))
+            if (!pResult || elem < *pResult)
             {
                 pResult = &elem;
             }
@@ -352,7 +352,7 @@ namespace pluto
         decltype(&*std::begin(container)) pResult{};
         for (auto& elem : container)
         {
-            if (!pResult || (*pResult < elem))
+            if (!pResult || *pResult < elem)
             {
                 pResult = &elem;
             }

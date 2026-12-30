@@ -47,7 +47,7 @@ namespace pluto
 #if PLUTO_UTILS_HAS_CXX_20
         if constexpr (std::random_access_iterator<IteratorLeft> && std::random_access_iterator<IteratorRight>)
         {
-            return (((endR - beginR) <= (endL - beginL)) && pluto::equals_same_size(beginR, endR, beginL, predicate));
+            return ((endR - beginR) <= (endL - beginL) && pluto::equals_same_size(beginR, endR, beginL, predicate));
         }
         else
 #endif
@@ -77,7 +77,7 @@ namespace pluto
         if constexpr (std::random_access_iterator<IteratorLeft> && std::random_access_iterator<IteratorRight>)
         {
             const auto sizeR{ endR - beginR };
-            return ((sizeR <= (endL - beginL)) && pluto::equals_same_size(beginR, endR, (endL - sizeR), predicate));
+            return (sizeR <= (endL - beginL) && pluto::equals_same_size(beginR, endR, (endL - sizeR), predicate));
         }
         else
 #endif
@@ -205,7 +205,7 @@ namespace pluto
         const IteratorRight endR,
         Predicate           predicate = {})
     {
-        return ((beginR == endR) || (pluto::find(beginL, endL, beginR, endR, predicate) != endL));
+        return (beginR == endR || pluto::find(beginL, endL, beginR, endR, predicate) != endL);
     }
 
     template<class Iterator, class Predicate = pluto::is_less>

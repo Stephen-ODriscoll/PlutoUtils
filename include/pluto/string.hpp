@@ -226,7 +226,7 @@ namespace pluto
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::string str(const char* const pChar, const std::size_t size)
     {
-        return std::string{ pChar, size };
+        return { pChar, size };
     }
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::string str(const std::string& string)
@@ -244,7 +244,7 @@ namespace pluto
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::wstring wstr(const wchar_t* const pWChar, const std::size_t size)
     {
-        return std::wstring{ pWChar, size };
+        return { pWChar, size };
     }
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::wstring wstr(const std::wstring& wstring)
@@ -263,7 +263,7 @@ namespace pluto
 #if PLUTO_UTILS_HAS_CXX_20
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::u8string u8str(const char8_t* const pChar8, const std::size_t size)
     {
-        return std::u8string{ pChar8, size };
+        return { pChar8, size };
     }
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::u8string u8str(const std::u8string& u8string)
@@ -274,7 +274,7 @@ namespace pluto
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::u16string u16str(const char16_t* const pChar16, const std::size_t size)
     {
-        return std::u16string{ pChar16, size };
+        return { pChar16, size };
     }
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::u16string u16str(const std::u16string& u16string)
@@ -284,7 +284,7 @@ namespace pluto
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::u32string u32str(const char32_t* const pChar32, const std::size_t size)
     {
-        return std::u32string{ pChar32, size };
+        return { pChar32, size };
     }
 
     PLUTO_UTILS_NODISCARD_CONSTEXPR std::u32string u32str(const std::u32string& u32string)

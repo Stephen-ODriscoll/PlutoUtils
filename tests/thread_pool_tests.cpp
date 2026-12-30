@@ -59,7 +59,7 @@ TEST_F(thread_pool_tests, test_on_stop_join_all)
 
         threadPool.on_stop(pluto::thread_pool::action::join_all);
 
-        for (std::size_t i = 0; i < numTasks; ++i)
+        for (std::size_t i{ 0 }; i < numTasks; ++i)
         {
             threadPool.run_async(
                 [&counter]()
@@ -88,7 +88,7 @@ TEST_F(thread_pool_tests, test_on_stop_complete_tasks)
 
         threadPool.on_stop(pluto::thread_pool::action::complete_tasks);
 
-        for (std::size_t i = 0; i < numTasks; ++i)
+        for (std::size_t i{ 0 }; i < numTasks; ++i)
         {
             threadPool.run_async(
                 [&counter]()
@@ -128,7 +128,7 @@ TEST_F(thread_pool_tests, test_run_async)
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
 
     std::atomic_size_t counter{ 0 };
-    for (std::size_t i = 0; i < numTasks; ++i)
+    for (std::size_t i{ 0 }; i < numTasks; ++i)
     {
         threadPool.run_async(
             [&counter]()
@@ -156,7 +156,7 @@ TEST_F(thread_pool_tests, test_run_sync)
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
 
     std::atomic_size_t counter{ 0 };
-    for (std::size_t i = 0; i < numTasks; ++i)
+    for (std::size_t i{ 0 }; i < numTasks; ++i)
     {
         ASSERT_EQ(i, counter);
 
@@ -231,7 +231,7 @@ TEST_F(thread_pool_tests, test_run_sync_has_high_priority)
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
 
     std::atomic_size_t counter{ 0 };
-    for (std::size_t i = 0; i < numTasks; ++i)
+    for (std::size_t i{ 0 }; i < numTasks; ++i)
     {
         threadPool.run_async(
             [&counter]()
@@ -330,7 +330,7 @@ TEST_F(thread_pool_tests, test_wait_until_all_tasks_complete)
     ASSERT_EQ(threadPool.waiting_tasks_size(), 0);
 
     std::atomic_size_t counter{ 0 };
-    for (std::size_t i = 0; i < numTasks; ++i)
+    for (std::size_t i{ 0 }; i < numTasks; ++i)
     {
         threadPool.run_async(
             [&counter]()
