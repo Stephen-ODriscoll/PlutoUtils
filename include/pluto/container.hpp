@@ -187,7 +187,7 @@ namespace pluto
         const Container<Sources...>&    source,
         Function                        function)
     {
-        typedef typename std::decay<decltype(function(*std::begin(source)))>::type Destination;
+        typedef std::decay_t<decltype(function(*std::begin(source)))> Destination;
         return pluto::map<Container<Destination>, Container<Sources...>, Function>(source, function);
     }
 
