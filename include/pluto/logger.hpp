@@ -604,7 +604,7 @@ namespace pluto
             auto oldBufferMaxSize{ m_bufferMaxSize };
             m_bufferMaxSize = bufferMaxSize;
 
-            if (m_bufferMaxSize < m_bufferFlushSize && m_bufferMaxSize < oldBufferMaxSize)
+            if (m_bufferMaxSize != 0 && m_bufferMaxSize < m_bufferFlushSize && m_bufferMaxSize < oldBufferMaxSize)
             {
                 lock.unlock();
                 m_loggingCondition.notify_one(); // Wake the logging thread
