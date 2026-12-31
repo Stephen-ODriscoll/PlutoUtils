@@ -32,12 +32,12 @@
 class random_tests : public testing::Test
 {
 public:
-    static_assert(std::numeric_limits<double>::is_iec559);
-    static_assert(std::numeric_limits<double>::has_infinity);
+    static_assert(std::numeric_limits<double>::is_iec559, "random_tests require doubles that conform to IEC 559");
+    static_assert(std::numeric_limits<double>::has_infinity, "random_tests require doubles with infinity");
 
-    static constexpr auto intMax        { std::numeric_limits<int>::max() };
-    static constexpr auto doubleInf     { std::numeric_limits<double>::infinity() };
-    static constexpr auto doubleNegInf  { -std::numeric_limits<double>::infinity() };
+    const int       intMax      { std::numeric_limits<int>::max() };
+    const double    doubleInf   { std::numeric_limits<double>::infinity() };
+    const double    doubleNegInf{ -std::numeric_limits<double>::infinity() };
 
     const std::vector<int> zeroToNine{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 };
