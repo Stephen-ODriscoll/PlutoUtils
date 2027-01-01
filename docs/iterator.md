@@ -2,7 +2,7 @@
 [Back to README](../README.md#documentation)
 
 ## iterator.hpp
-Optional predicates default to [pluto::is_equal](./compare.md#is_equal).
+Optional predicates default to [pluto::is_equal](./compare.md#is_equal), unless otherwise stated.
 
 ### equals_same_size()
 Takes iterators for left begin, left end, right begin and an optional predicate. Assumes same size. Returns a **bool** representing whether left and right are equal using **std::equal()**.
@@ -59,7 +59,7 @@ Takes iterators for begin, end and a predicate. Looks for where the predicate re
     - If right does not exist in left, **false** is returned.
 
 ### sort()
-Takes iterators for begin, end and an optional predicate. Sorts elements using **std::sort()**.
+Takes iterators for begin, end and an optional predicate (defaults to [pluto::is_less](./compare.md#is_less)). Sorts elements using **std::sort()**.
 
 ### reverse()
 Takes iterators for begin and end. Reverses elements using **std::reverse()**.

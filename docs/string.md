@@ -10,6 +10,8 @@ Case-insensitive checks avail of the performance benefits talked about in [compa
 
 Optional locales default to [pluto::default_locale()](./locale.md#default_locale).
 
+Optional predicates default to [pluto::is_equal](./compare.md#is_equal).
+
 ### PLUTO_STRING_OVERLOAD_FOR_UNICODE
 Define this macro as 1 to enable overloads for Unicode strings, or 0 to disable them. This applies to **std::u8string**, **std::u16string** and **std::u32string**. Defaults to 1 on Windows and 0 everywhere else.
 

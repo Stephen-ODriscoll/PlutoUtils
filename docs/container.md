@@ -2,7 +2,7 @@
 [Back to README](../README.md#documentation)
 
 ## container.hpp
-Optional predicates default to [pluto::is_equal](./compare.md#is_equal).
+Optional predicates default to [pluto::is_equal](./compare.md#is_equal), unless otherwise stated.
 
 ### equals()
 Takes containers for left, right and an optional predicate. Returns a **bool** representing whether left and right are equal using **std::equal()**.
@@ -62,7 +62,7 @@ Takes containers for left, right and an optional predicate. Looks for occurrence
 - If right does not exist in left, **false** is returned.
 
 ### sort()
-Takes a container and an optional predicate. Sorts elements using **std::sort()**. Returns a reference to the same container.
+Takes a container and an optional predicate (defaults to [pluto::is_less](./compare.md#is_less)). Sorts elements using **std::sort()**. Returns a reference to the same container.
 
 ### reverse()
 Takes a container. Reverses elements using **std::reverse()**. Returns a reference to the same container.
@@ -89,10 +89,10 @@ Takes a container and a function. Calls the function on every element in the con
     - If stop is negative, it is counted back from the end of the container. If it falls outside the range of the container, then 0 or the container size is used.
 
 ### any()
-Takes a container and an optional predicate. Returns a **bool** representing whether any element equates to **true**.
+Takes a container and an optional predicate (defaults to [pluto::is_true](./compare.md#is_true)). Returns a **bool** representing whether any element equates to **true**.
 
 ### all()
-Takes a container and an optional predicate. Returns a **bool** representing whether every element equates to **true**.
+Takes a container and an optional predicate (defaults to [pluto::is_true](./compare.md#is_true)). Returns a **bool** representing whether every element equates to **true**.
 
 ### count()
 Takes a container and a value. Counts all elements that equal the value. Returns the count.
