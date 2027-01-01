@@ -47,7 +47,8 @@ namespace pluto
 #if PLUTO_UTILS_HAS_CXX_20
         if constexpr (std::random_access_iterator<IteratorLeft> && std::random_access_iterator<IteratorRight>)
         {
-            return ((endR - beginR) <= (endL - beginL) && pluto::equals_same_size(beginR, endR, beginL, predicate));
+            const auto sizeR{ endR - beginR };
+            return (sizeR <= (endL - beginL) && pluto::equals_same_size(beginL, (beginL + sizeR), beginR, predicate));
         }
         else
 #endif
@@ -77,7 +78,7 @@ namespace pluto
         if constexpr (std::random_access_iterator<IteratorLeft> && std::random_access_iterator<IteratorRight>)
         {
             const auto sizeR{ endR - beginR };
-            return (sizeR <= (endL - beginL) && pluto::equals_same_size(beginR, endR, (endL - sizeR), predicate));
+            return (sizeR <= (endL - beginL) && pluto::equals_same_size((endL - sizeR), endL, beginR, predicate));
         }
         else
 #endif
