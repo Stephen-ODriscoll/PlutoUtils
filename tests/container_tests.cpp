@@ -181,7 +181,6 @@ TEST_F(container_tests, test_find_sequence_returns_end)
     ASSERT_EQ(pluto::find_sequence(zeroToFourTwice, five), zeroToFourTwice.end());
 }
 
-#if PLUTO_UTILS_HAS_CXX_17
 TEST_F(container_tests, test_rfind_sequence_returns_position)
 {
     ASSERT_EQ(pluto::rfind_sequence(empty, empty), empty.begin());
@@ -202,7 +201,6 @@ TEST_F(container_tests, test_rfind_sequence_returns_end)
 {
     ASSERT_EQ(pluto::rfind_sequence(zeroToFourTwice, five), zeroToFourTwice.end());
 }
-#endif
 
 TEST_F(container_tests, test_find_if_returns_position)
 {

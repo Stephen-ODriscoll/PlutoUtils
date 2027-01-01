@@ -149,7 +149,6 @@ namespace pluto
         return ((rit == rend) ? end : std::prev(rit.base()));
     }
 
-#if PLUTO_UTILS_HAS_CXX_17
     template<class IteratorLeft, class IteratorRight, class Predicate = pluto::is_equal>
     PLUTO_UTILS_NODISCARD_CONSTEXPR auto rfind(
         const IteratorLeft  beginL,
@@ -160,7 +159,6 @@ namespace pluto
     {
         return std::find_end(beginL, endL, beginR, endR, predicate);
     }
-#endif
 
     template<class Iterator, class Predicate>
     PLUTO_UTILS_NODISCARD_CONSTEXPR auto find_if(

@@ -67,7 +67,6 @@ namespace pluto
         return pluto::find(std::begin(left), std::end(left), std::begin(right), std::end(right), predicate);
     }
 
-#if PLUTO_UTILS_HAS_CXX_17
     template<class ContainerLeft, class ContainerRight, class Predicate = pluto::is_equal>
     PLUTO_UTILS_NODISCARD_CONSTEXPR auto rfind_sequence(
         const ContainerLeft&    left,
@@ -76,7 +75,6 @@ namespace pluto
     {
         return pluto::rfind(std::begin(left), std::end(left), std::begin(right), std::end(right), predicate);
     }
-#endif
 
     template<class Container, class Predicate>
     PLUTO_UTILS_NODISCARD_CONSTEXPR auto find_if(

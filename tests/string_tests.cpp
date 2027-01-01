@@ -1715,7 +1715,6 @@ TEST_F(string_tests, test_find_use_strings)
     TEST_ALL_STRINGS_4(ASSERT_EQ, pluto::find, "ABCDEF", "aBcDeg", 6); // end
 }
 
-#if PLUTO_UTILS_HAS_CXX_17
 TEST_F(string_tests, test_rfind_use_elem_arrays)
 {
     TEST_ALL_ELEM_ARRAYS_4(ASSERT_EQ, pluto::rfind, " ", " ", 0);
@@ -1811,7 +1810,6 @@ TEST_F(string_tests, test_rfind_use_strings)
     TEST_ALL_STRINGS_4(ASSERT_EQ, pluto::rfind, "aBcDeF", "ABCDEG", 6); // end
     TEST_ALL_STRINGS_4(ASSERT_EQ, pluto::rfind, "ABCDEF", "aBcDeg", 6); // end
 }
-#endif
 
 TEST_F(string_tests, test_ifind_use_elem_arrays)
 {
@@ -1909,7 +1907,6 @@ TEST_F(string_tests, test_ifind_use_strings)
     TEST_ALL_STRINGS_4(ASSERT_EQ, pluto::ifind, "ABCDEF", "aBcDeg", 6); // end
 }
 
-#if PLUTO_UTILS_HAS_CXX_17
 TEST_F(string_tests, test_irfind_use_elem_arrays)
 {
     TEST_ALL_ELEM_ARRAYS_4(ASSERT_EQ, pluto::irfind, " ", " ", 0);
@@ -2005,7 +2002,6 @@ TEST_F(string_tests, test_irfind_use_strings)
     TEST_ALL_STRINGS_4(ASSERT_EQ, pluto::irfind, "aBcDeF", "ABCDEG", 6); // end
     TEST_ALL_STRINGS_4(ASSERT_EQ, pluto::irfind, "ABCDEF", "aBcDeg", 6); // end
 }
-#endif
 
 TEST_F(string_tests, test_contains_use_elem_arrays)
 {

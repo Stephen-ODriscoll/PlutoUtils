@@ -801,7 +801,6 @@ namespace pluto
     }
 #endif
 
-#if PLUTO_UTILS_HAS_CXX_17
     template<class Elem, class Predicate = pluto::is_equal>
     PLUTO_UTILS_NODISCARD_CONSTEXPR auto rfind(
         const Elem* const   beginL,
@@ -870,7 +869,6 @@ namespace pluto
         return pluto::rfind<std::u32string::value_type>(left, right, predicate);
     }
 #endif
-#endif
 
     template<class Elem>
     PLUTO_UTILS_NODISCARD inline auto ifind(
@@ -936,7 +934,6 @@ namespace pluto
     }
 #endif
 
-#if PLUTO_UTILS_HAS_CXX_17
     template<class Elem>
     PLUTO_UTILS_NODISCARD inline auto irfind(
         const Elem* const   beginL,
@@ -999,7 +996,6 @@ namespace pluto
     {
         return pluto::irfind<>(left, right, locale);
     }
-#endif
 #endif
 
     template<class Elem, class Predicate = pluto::is_equal>

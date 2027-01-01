@@ -30,7 +30,6 @@ Takes containers for left, right and an optional predicate. Looks for occurrence
 
 ### rfind_sequence()
 Takes containers for left, right and an optional predicate. Looks for occurrence of right in left using **std::find_end()**.
-- Requires C++ 17 or above.
 - If found, an iterator for the start of right in left is returned.
 - If not found, left end is returned.
 
