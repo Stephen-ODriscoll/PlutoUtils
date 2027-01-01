@@ -10,6 +10,7 @@
 
 #include <iterator>
 #include <algorithm>
+#include <type_traits>
 
 #include "compare.hpp"
 
@@ -22,7 +23,16 @@ namespace pluto
         const IteratorRight beginR,
         Predicate           predicate = {})
     {
-        return std::equal(beginL, endL, beginR, predicate);
+#if PLUTO_UTILS_HAS_CXX_17
+        if constexpr (std::is_same_v<Predicate, pluto::is_equal>)
+        {
+            return std::equal(beginL, endL, beginR); // Omit the predicate to allow memcmp optimisation
+        }
+        else
+#endif
+        {
+            return std::equal(beginL, endL, beginR, predicate);
+        }
     }
 
     template<class IteratorLeft, class IteratorRight, class Predicate = pluto::is_equal>
@@ -33,7 +43,16 @@ namespace pluto
         const IteratorRight endR,
         Predicate           predicate = {})
     {
-        return std::equal(beginL, endL, beginR, endR, predicate);
+#if PLUTO_UTILS_HAS_CXX_17
+        if constexpr (std::is_same_v<Predicate, pluto::is_equal>)
+        {
+            return std::equal(beginL, endL, beginR, endR); // Omit the predicate to allow memcmp optimisation
+        }
+        else
+#endif
+        {
+            return std::equal(beginL, endL, beginR, endR, predicate);
+        }
     }
 
     template<class IteratorLeft, class IteratorRight, class Predicate = pluto::is_equal>
