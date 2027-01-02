@@ -4,7 +4,7 @@
 ## logger.hpp
 This logger is thread-safe.
 
-This logger can be configured with macros, or with setters.
+This logger can be configured with macros or setters.
 
 I would recommend using the logging macros, rather than calling the logging functions. The macros are optimised to check the logger level before calling the logging function. If extra work is required to create the message, it can be avoided if the message isn't logged.
 
@@ -48,7 +48,7 @@ Define this macro as **false** to initially disable directory creation for log f
 Define this macro as **false** to initially disable writing of the header for log files. See [write_header()](#write_header). Defaults to **true**.
 
 ### PLUTO_LOGGER_INITIAL_FILE_ROTATION_SIZE
-Define this macro to be a **std::size_t**. Sets the initial log file rotation size. See [file_rotation_size()](#file_rotation_size). Defaults to 0, which means no rotation (in bytes).
+Define this macro to be a **std::size_t**. Sets the initial log file rotation size (in bytes). See [file_rotation_size()](#file_rotation_size). Defaults to 0, which means no rotation.
 
 ### PLUTO_LOGGER_INITIAL_FILE_ROTATION_LIMIT
 Define this macro to be a **std::size_t**. Sets the initial log file rotation limit. See [file_rotation_limit()](#file_rotation_limit). Defaults to 1.
@@ -183,12 +183,12 @@ Returns a **bool** representing whether the logging thread is currently running.
 2. Takes a **bool** and sets the logger to either write a header at the start of every log file or not.
 
 #### file_rotation_size()
-The size of the file (in bytes) whereby, after this size is hit, the file will be rotated. Rotated means that the current file will have "_1" appended, and any other files will have their index incremented. 0 means no rotation, and log files will grow indefinitely.
+The size (in bytes) at which a log file will be rotated. Rotated means that the current file will have "_1" appended, and any other files will have their index incremented. 0 means no rotation, and log files will grow indefinitely.
 1. Returns a **std::size_t** representing the current log file rotation size.
 2. Takes a **std::size_t** and sets this to be the new log file rotation size.
 
 #### file_rotation_limit()
-The limit to the number of older files that are stored. If that number is 5, then you'd get "log", "log_1", "log_2", "log_3", "log_4" and "log_5" with the latest logs. See [file_rotation_size()](#file_rotation_size) for disabling rotation.
+The maximum number of older log files to keep. If that number is 5, then you'd have "log" being written to, and "log_1", "log_2", "log_3", "log_4" and "log_5" as the older files. See [file_rotation_size()](#file_rotation_size) for disabling rotation.
 1. Returns a **std::size_t** representing the current log file rotation limit.
 2. Takes a **std::size_t** and sets this to be the new log file rotation limit.
 
@@ -225,22 +225,22 @@ The function that writes the desired details for every log entry. **nullptr** me
 2. Takes a **std::function\<void(std::ostream&, const log_entry&)\>** and sets this to be the new log writer.
 
 #### should_log()
-Takes a [pluto::log_level](#log_level). Returns a **bool** representing whether logging is enabled and the level is an equal or higher priority than the logger level.
+Takes a [pluto::log_level](#log_level). Returns a **bool** representing whether logging is enabled and the level is of equal or higher priority than the logger level.
 
 #### write()
 Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for the log level, a [pluto::source_info](#source_info) for the source info and a **std::string** for the message.
-- Adds the log message to the corresponding log file buffer, if the level should be logged.
+- Adds the log message to the corresponding log file buffer if the level should be logged.
 - If [PLUTO_LOGGER_HIDE_SOURCE_INFO](#PLUTO_LOGGER_HIDE_SOURCE_INFO) is 1, then source info can be omitted.
 
 #### writef()
 Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for the log level, a [pluto::source_info](#source_info) for the source info, a **const char\*** for the scheme and any number of additional arguments. Message creation is done by **std::vsnprintf()**.
-- Adds the created log message to the corresponding log file buffer, if the level should be logged.
+- Adds the created log message to the corresponding log file buffer if the level should be logged.
 - If [PLUTO_LOGGER_HIDE_SOURCE_INFO](#PLUTO_LOGGER_HIDE_SOURCE_INFO) is 1, then source info can be omitted.
 
 #### format()
 Takes a **std::string** for the log file, a [pluto::log_level](#log_level) for the log level, a [pluto::source_info](#source_info) for the source info, a **std::format_string\<\>** for the scheme and any number of additional arguments. Message creation is done by **std::vformat()**.
 - Requires C++ 20 or above, and **std::format**.
-- Adds the created log message to the corresponding log file buffer, if the level should be logged.
+- Adds the created log message to the corresponding log file buffer if the level should be logged.
 - If [PLUTO_LOGGER_HIDE_SOURCE_INFO](#PLUTO_LOGGER_HIDE_SOURCE_INFO) is 1, then source info can be omitted.
 
 #### stream()

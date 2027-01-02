@@ -1,7 +1,7 @@
 # Pluto Utils
 A C++ header-only library of generic utilities.
 
-This project provides useful utilities that add to a modern C++ standard and remove some of the performance issues and restrictions of other utilities. These utilities are all things that I have found useful from my own experience with C++. Utilities will be added as and when I need them. Compiles on C++ 14 (except Apple Clang), 17, 20 and 23. There are no dependencies required to use this library, just add the path to **/include** to your list of included directories. You can then include all utilities (except standard.hpp) with:
+This project provides useful utilities that add to a modern C++ standard and remove some of the performance issues and restrictions of other utilities. These utilities are all things that I have found useful from my own experience with C++. Utilities will be added as and when I need them. Compiles on C++ 14 (except Apple Clang), 17, 20 and 23. There are no dependencies required to use this library; just add the path to **/include** to your list of included directories. You can then include all utilities (except standard.hpp) with:
 ```
 #include <pluto.hpp>
 ```
@@ -29,9 +29,9 @@ Or any subset of:
 #include <pluto/version.hpp>
 ```
 
-*Note: standard.hpp includes the entire C++ standard library. It is not included when you include pluto.hpp*
+*Note: standard.hpp includes the entire C++ standard library. It is not included when you include pluto.hpp.*
 
-This project also provides implementations of several Python built-in functions, including str(), split(), replace(), join(), lstrip(), rstrip(), strip(), bin(), oct(), hex(), filter(), map(), slice(), len(), any(), all(), sum(), min(), max(), abs(), pow() and round().
+This project also provides implementations of many Python-style functions, including str(), split(), replace(), join(), lstrip(), rstrip(), strip(), bin(), oct(), hex(), filter(), map(), slice(), len(), any(), all(), sum(), min(), max(), abs(), pow() and round().
 
 ## Building Unit Tests
 The only dependencies required to build the unit tests are CMake and Google Test.

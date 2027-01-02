@@ -47,7 +47,7 @@ This macro will be 0 on Windows. Otherwise, it will be 1.
 - This macro will be used in functions that depend on the size of **wchar_t**.
 
 ### PLUTO_UTILS_HAS_THREAD_NATIVE_HANDLE
-This macro will always be 1. This can be manually set to 0 if **std::thread::native_handle()** is not available.
+This macro will be 1. It should be manually set to 0 if **std::thread::native_handle()** is not available.
 - This macro will be used in functions that depend on **std::thread::native_handle()**.
 
 ### PLUTO_UTILS_NODISCARD

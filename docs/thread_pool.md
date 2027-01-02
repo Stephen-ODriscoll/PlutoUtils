@@ -2,7 +2,7 @@
 [Back to README](../README.md#documentation)
 
 ## thread_pool.hpp
-A thread pool that allows tasks (use lambdas) to be run synchronously, asynchronously or scheduled for a specific time.
+A thread pool that allows tasks (use lambdas) to be run synchronously, run asynchronously or scheduled for a specific time.
 
 When the target worker size is changed, the worker size will eventually update to be the same value. If the target worker size is greater than the worker size, new threads will immediately be spawned. If the target worker size is less than the worker size, then workers will exit when possible until they are equal.
 
@@ -85,8 +85,8 @@ Returns a **std::size_t** representing the number of tasks that are scheduled.
 
 #### on_stop()
 The action to perform when the thread pool is destroyed.
-1. Returns a [pluto::thread_pool::action](#action) representing the current on stop action.
-2. Takes a [pluto::thread_pool::action](#action) and sets this to be the new on stop action.
+1. Returns a [pluto::thread_pool::action](#action) representing the current on-stop action.
+2. Takes a [pluto::thread_pool::action](#action) and sets this to be the new on-stop action.
 
 #### native_handles()
 Returns a **std::vector\<std::thread::native_handle_type\>** containing the native handles for each worker thread.

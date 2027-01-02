@@ -20,7 +20,7 @@ Takes iterators for left begin, left end, right begin, right end and an optional
 1. Takes iterators for begin, end and an element. Looks for the element using **std::find()**.
     - If found, an iterator for the location of the element is returned.
     - If not found, end is returned.
-2. Takes iterators for left begin, left end, right begin, right end and an optional predicate. Looks for occurrence of right in left using **std::search()**.
+2. Takes iterators for left begin, left end, right begin, right end and an optional predicate. Looks for the first occurrence of right in left using **std::search()**.
     - If found, an iterator for the start of right in left is returned.
     - If not found, left end is returned.
 
@@ -28,33 +28,33 @@ Takes iterators for left begin, left end, right begin, right end and an optional
 1. Takes iterators for begin, end and an element. Looks for the element using **std::find()** with reverse iterators.
     - If found, an iterator for the location of the element is returned.
     - If not found, end is returned.
-2. Takes iterators for left begin, left end, right begin, right end and an optional predicate. Looks for occurrence of right in left using **std::find_end()**.
+2. Takes iterators for left begin, left end, right begin, right end and an optional predicate. Looks for the last occurrence of right in left using **std::find_end()**.
     - If found, an iterator for the start of right in left is returned.
     - If not found, left end is returned.
 
 ### find_if()
 Takes iterators for begin, end and a predicate. Looks for where the predicate returns **true** using **std::find_if()**.
-- If found, an iterator for the location the predicate returned **true** is returned.
+- If found, an iterator for the location where the predicate returned **true** is returned.
 - If not found, end is returned.
 
 ### rfind_if()
 Takes iterators for begin, end and a predicate. Looks for where the predicate returns **true** using **std::find_if()** with reverse iterators.
-- If found, an iterator for the location the predicate returned **true** is returned.
+- If found, an iterator for the location where the predicate returned **true** is returned.
 - If not found, end is returned.
 
 ### find_if_not()
 Takes iterators for begin, end and a predicate. Looks for where the predicate returns **false** using **std::find_if_not()**.
-- If found, an iterator for the location the predicate returned **false** is returned.
+- If found, an iterator for the location where the predicate returned **false** is returned.
 - If not found, end is returned.
 
 ### rfind_if_not()
 Takes iterators for begin, end and a predicate. Looks for where the predicate returns **false** using **std::find_if_not()** with reverse iterators.
-- If found, an iterator for the location the predicate returned **false** is returned.
+- If found, an iterator for the location where the predicate returned **false** is returned.
 - If not found, end is returned.
 
 ### contains()
 1. Takes iterators for begin, end and an element. Looks for the element using **std::find()**. Returns a **bool** representing whether the element exists.
-2. Takes iterators for left begin, left end, right begin, right end and an optional predicate. Looks for occurrence of right in left using **std::search()**.
+2. Takes iterators for left begin, left end, right begin, right end and an optional predicate. Looks for the first occurrence of right in left using **std::search()**.
     - If right exists in left, **true** is returned. If right is empty, then it always exists in left.
     - If right does not exist in left, **false** is returned.
 

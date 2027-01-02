@@ -24,40 +24,40 @@ Takes a container and an element. Looks for the element using **std::find()** wi
 - If not found, an iterator for end is returned.
 
 ### find_sequence()
-Takes containers for left, right and an optional predicate. Looks for occurrence of right in left using **std::search()**.
+Takes containers for left, right and an optional predicate. Looks for the first occurrence of right in left using **std::search()**.
 - If found, an iterator for the start of right in left is returned.
 - If not found, left end is returned.
 
 ### rfind_sequence()
-Takes containers for left, right and an optional predicate. Looks for occurrence of right in left using **std::find_end()**.
+Takes containers for left, right and an optional predicate. Looks for the last occurrence of right in left using **std::find_end()**.
 - If found, an iterator for the start of right in left is returned.
 - If not found, left end is returned.
 
 ### find_if()
 Takes a container and a predicate. Looks for where the predicate returns **true** using **std::find_if()**.
-- If found, an iterator for the location the predicate returned **true** is returned.
+- If found, an iterator for the location where the predicate returned **true** is returned.
 - If not found, an iterator for end is returned.
 
 ### rfind_if()
 Takes a container and a predicate. Looks for where the predicate returns **true** using **std::find_if()** with reverse iterators.
-- If found, an iterator for the location the predicate returned **true** is returned.
+- If found, an iterator for the location where the predicate returned **true** is returned.
 - If not found, an iterator for end is returned.
 
 ### find_if_not()
 Takes a container and a predicate. Looks for where the predicate returns **false** using **std::find_if_not()**.
-- If found, an iterator for the location the predicate returned **false** is returned.
+- If found, an iterator for the location where the predicate returned **false** is returned.
 - If not found, an iterator for end is returned.
 
 ### rfind_if_not()
 Takes a container and a predicate. Looks for where the predicate returns **false** using **std::find_if_not()** with reverse iterators.
-- If found, an iterator for the location the predicate returned **false** is returned.
+- If found, an iterator for the location where the predicate returned **false** is returned.
 - If not found, an iterator for end is returned.
 
 ### contains_elem()
 Takes a container and an element. Looks for the element using **std::find()**. Returns a **bool** representing whether the element exists.
 
 ### contains_sequence()
-Takes containers for left, right and an optional predicate. Looks for occurrence of right in left using **std::search()**.
+Takes containers for left, right and an optional predicate. Looks for the first occurrence of right in left using **std::search()**.
 - If right exists in left, **true** is returned. If right is empty, then it always exists in left.
 - If right does not exist in left, **false** is returned.
 
@@ -84,7 +84,7 @@ Takes a container and a function. Calls the function on every element in the con
 
 ### slice()
 1. Takes a container and **long long**s for start and stop. Returns a new container.
-    - If start or stop are negative, they are counted back from the end of the container. If they fall outside the range of the container, then 0 or the container size is used.
+    - If start and/or stop are negative, they are counted back from the end of the container. If they fall outside the range of the container, then 0 or the container size is used.
 2. Takes a container and a **long long** for stop. Returns a new container.
     - If stop is negative, it is counted back from the end of the container. If it falls outside the range of the container, then 0 or the container size is used.
 
@@ -98,7 +98,7 @@ Takes a container and an optional predicate (defaults to [pluto::is_true](./comp
 Takes a container and a value. Counts all elements that equal the value. Returns the count.
 
 ### count_if()
-Takes a container and a predicate. Counts all elements that return **true** when passed to the predicate. Returns the count.
+Takes a container and a predicate. Counts all elements where the predicate returns **true**. Returns the count.
 
 ### sum()
 Takes a container and an optional value. Adds all elements to the value. Returns the total value.

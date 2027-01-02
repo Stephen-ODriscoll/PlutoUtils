@@ -16,7 +16,8 @@ The type of the clock. Defaults to [PLUTO_STOPWATCH_CLOCK_TYPE](#PLUTO_STOPWATCH
 Returns the current time duration. Does not stop the stopwatch.
 
 #### count()
-Requires a template argument of **std::chrono::x**, where **x** is hours, minutes, seconds, milliseconds, microseconds or nanoseconds. Returns the duration in this format.
+1. Requires a template argument of **std::chrono::x**, where **x** is hours, minutes, seconds, milliseconds, microseconds or nanoseconds. Returns the duration in this time unit.
+2. Requires a template argument of **std::chrono::x**, where **x** is hours, minutes, seconds, milliseconds, microseconds or nanoseconds. Takes a **long long** for the rollover. Returns the duration in this time unit modulo the rollover.
 
 #### in_nanoseconds()
 Returns the whole time duration in nanoseconds.

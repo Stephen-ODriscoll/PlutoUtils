@@ -33,11 +33,11 @@ The type of the stack.
 Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope success.
 
 ### on_scope_fail
-1. Takes no arguments and creates a blank stack of tasks to perform on scope fail.
-2. Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope fail.
+1. Takes no arguments and creates a blank stack of tasks to perform on scope failure.
+2. Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope failure.
 
 #### stack_type
 The type of the stack.
 
 #### add()
-Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope fail.
+Takes a **std::function\<void()\>** (use lambdas) and adds it to the stack of tasks to perform on scope failure.
