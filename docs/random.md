@@ -41,50 +41,50 @@ Takes an **int** for minimum and an **int** for maximum. Returns an **int** such
 Takes a container. Returns a random element using **std::next()** and **std::uniform_int_distribution**.
 - Passing an empty container will result in an access violation.
 
-#### shuffle
+#### shuffle()
 Takes a container. Randomly rearranges the container using **std::shuffle()**.
 
-#### bernoulli
+#### bernoulli()
 Takes an optional **double** for the probability of generating **true** (defaults to 0.5). Returns a random **bool** generated using **std::bernoulli_distribution**.
 
-#### binomial
+#### binomial()
 Takes an optional **int** for the number of trials (defaults to 1) and an optional **double** for the probability of a trial generating **true** (defaults to 0.5). Returns a random **int** generated using **std::binomial_distribution**.
 
-#### negative_binomial
+#### negative_binomial()
 Takes an optional **int** for the number of trial successes (defaults to 1) and an optional **double** for the probability of a trial generating **true** (defaults to 0.5). Returns a random **int** generated using **std::negative_binomial_distribution**.
 
-#### geometric
+#### geometric()
 Takes an optional **double** for the probability of a trial generating **true** (defaults to 0.5). Returns a random **int** generated using **std::geometric_distribution**.
 
-#### poisson
+#### poisson()
 Takes an optional **double** for the mean of the distribution (defaults to 1). Returns a random **int** generated using **std::poisson_distribution**.
 
-#### exponential
+#### exponential()
 Takes an optional **double** for the rate parameter (defaults to 1). Returns a random **double** generated using **std::exponential_distribution**.
 
-#### gamma
+#### gamma()
 Takes an optional **double** for the shape (defaults to 1) and an optional **double** for the scale (defaults to 1). Returns a random **double** generated using **std::gamma_distribution**.
 
-#### weibull
+#### weibull()
 Takes an optional **double** for the shape (defaults to 1) and an optional **double** for the scale (defaults to 1). Returns a random **double** generated using **std::weibull_distribution**.
 
-#### extreme_value
+#### extreme_value()
 Takes an optional **double** for the location (defaults to 0) and an optional **double** for the scale (defaults to 1). Returns a random **double** generated using **std::extreme_value_distribution**.
 
-#### normal
+#### normal()
 Takes an optional **double** for the mean (defaults to 0) and an optional **double** for the standard deviation (defaults to 1). Returns a random **double** generated using **std::normal_distribution**.
 
-#### lognormal
+#### lognormal()
 Takes an optional **double** for the log-scale (defaults to 0) and an optional **double** for the shape (defaults to 1). Returns a random **double** generated using **std::lognormal_distribution**.
 
-#### chi_squared
+#### chi_squared()
 Takes an optional **double** for the degrees of freedom (defaults to 1). Returns a random **double** generated using **std::chi_squared_distribution**.
 
-#### cauchy
+#### cauchy()
 Takes an optional **double** for the location (defaults to 0) and an optional **double** for the scale (defaults to 1). Returns a random **double** generated using **std::cauchy_distribution**.
 
-#### fisher_f
+#### fisher_f()
 Takes an optional **double** for the first degrees of freedom (defaults to 1) and an optional **double** for the second degrees of freedom (defaults to 1). Returns a random **double** generated using **std::fisher_f_distribution**.
 
-#### student_t
+#### student_t()
 Takes an optional **double** for the degrees of freedom (defaults to 1). Returns a random **double** generated using **std::student_t_distribution**.
